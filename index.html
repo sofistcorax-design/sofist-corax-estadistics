@@ -373,7 +373,75 @@ body.gold .menuItem>span:first-child{background:#4a3712;color:#f0c65d}body.gold 
 body.gold .menuModal{background:linear-gradient(145deg,#1d1608,#0a0907);border-color:#8f7330}
 body.gold .menuHead small,body.gold .menuItem small{color:#b9ad8f}
 body.sc-boot>header,body.sc-boot>main,body.sc-boot>aside{visibility:hidden}
-</style></head><body class="sc-boot">
+
+#scAuthGate{display:none!important}
+.catTile.hydok.hydok.hydok{border-color:#22c55e!important;box-shadow:0 0 16px rgba(34,197,94,.55)!important}
+.catTile.hydok.hydok.hydok svg{stroke:#4ade80!important}
+.catTile.hydok.hydok.hydok.on{background:linear-gradient(135deg,#052e16,#166534)!important;color:#fff!important}
+.pill.hydLast{border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.45)}
+.hydStrip{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:8px}
+.hydBox{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle}.hydBox.g{background:#22c55e}.hydBox.r{background:#ef4444}
+.calNav{display:flex;gap:6px;align-items:center;margin:8px 0}.calNav button{padding:8px 12px;font-weight:800}.calNav select{flex:1;min-width:0;font-weight:700}
+.calG{display:grid;grid-template-columns:38px repeat(7,minmax(0,1fr));gap:4px}
+.calH{font-size:11px;font-weight:700;color:var(--mu);text-align:center;padding:2px 0}
+.calW{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#8fb4f0;font-weight:800;line-height:1.2}.calW small{font-weight:600;color:var(--mu);font-size:10px}
+.calC{background:#070b16;border:1px solid #1c3366;border-radius:8px;min-height:50px;padding:3px 2px;text-align:center}
+.calC.off{background:transparent;border-color:transparent}
+.calC.today{border-color:#5ab0ff;box-shadow:0 0 8px rgba(47,141,255,.5)}
+.calC b{display:block;font-size:12px;color:var(--mu);font-weight:700;line-height:1.3}
+.calD{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;margin-top:2px}
+.cd{display:inline-flex;align-items:center;justify-content:center;min-width:13px;height:13px;border-radius:50%;font-size:8px;font-weight:800;color:#fff;line-height:1}
+.cd.g{background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.55)}.cd.r{background:#ef4444}
+.calLeg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin:8px 0 0}.calLeg span{display:inline-flex;align-items:center;gap:5px}
+.tesGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tesGrid .punCell{cursor:default;padding:8px 0}
+
+
+/* ===== SOFIST CORAX · MOTION IDENTITY 2026 ===== */
+:root{--corax-blue:#2f8dff;--corax-cyan:#69c8ff}
+body{position:relative;isolation:isolate;background-color:#030713!important;background-image:radial-gradient(ellipse at 50% -12%,rgba(18,75,170,.48),transparent 54%),radial-gradient(ellipse at 90% 65%,rgba(0,117,214,.10),transparent 42%),linear-gradient(145deg,#030713,#050b1a 55%,#020611)!important}
+#coraxAmbient{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.72}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(44,137,255,.035) 48%,transparent 72%);background-size:220% 100%;animation:coraxSheen 18s ease-in-out infinite}
+@keyframes coraxSheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.hero{backdrop-filter:blur(10px);background-color:rgba(3,12,31,.72)}
+.card{backdrop-filter:blur(8px);background:linear-gradient(145deg,rgba(14,23,43,.91),rgba(5,10,22,.91))}
+#coraxIntro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#0a2c68 0%,#050d20 42%,#02040b 78%);opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+#coraxIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#coraxIntro::before,#coraxIntro::after{content:"";position:absolute;width:min(78vw,520px);aspect-ratio:1;border:1px solid rgba(83,167,255,.18);border-radius:50%;box-shadow:0 0 55px rgba(47,141,255,.12),inset 0 0 55px rgba(47,141,255,.08);animation:coraxOrbit 9s linear infinite}
+#coraxIntro::after{width:min(58vw,390px);border-color:rgba(105,200,255,.24);animation-duration:13s;animation-direction:reverse}
+.coraxIntroCore{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px;animation:coraxRise 1s cubic-bezier(.2,.8,.2,1) both}
+.coraxIntroLogo{width:clamp(88px,22vw,132px);height:clamp(88px,22vw,132px);object-fit:contain;border-radius:24px;filter:drop-shadow(0 0 18px rgba(47,141,255,.72)) drop-shadow(0 0 48px rgba(47,141,255,.38));animation:coraxPulse 2.8s ease-in-out infinite}
+.coraxIntroName{margin:22px 0 5px;color:#f4f8ff;font:800 clamp(23px,5vw,34px)/1.15 "Segoe UI",system-ui,sans-serif;letter-spacing:.16em;text-shadow:0 0 24px rgba(74,157,255,.6)}
+.coraxIntroTag{margin:0;color:#8ebeff;font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase}
+.coraxIntroLine{width:148px;height:2px;margin-top:27px;overflow:hidden;border-radius:9px;background:rgba(94,164,255,.18)}
+.coraxIntroLine::after{content:"";display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,transparent,#65c4ff,#fff,transparent);animation:coraxLoad 2.2s ease-in-out infinite}
+@keyframes coraxOrbit{to{transform:rotate(360deg)}}
+@keyframes coraxPulse{0%,100%{transform:scale(.97);filter:drop-shadow(0 0 14px rgba(47,141,255,.58))}50%{transform:scale(1.04);filter:drop-shadow(0 0 28px rgba(47,141,255,.9))}}
+@keyframes coraxRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes coraxLoad{0%{transform:translateX(-120%)}100%{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){body::after,#coraxIntro::before,#coraxIntro::after,.coraxIntroLogo,.coraxIntroCore,.coraxIntroLine::after{animation:none!important}#coraxIntro{transition:none}}
+
+/* Tesla Calendar Intelligence */
+.tcG{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.tcG>u,.tcG>i{text-decoration:none;font-style:normal;text-align:center;font-size:11px;font-weight:700;color:var(--mu)}
+.tcD{min-height:58px;padding:3px 1px;border-radius:8px;background:#070b16;border:1px solid #1c3366;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--tx)}
+.tcD b{font-size:12px;color:var(--mu);line-height:1.3}.tcD.hit{border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 18%,#070b16)}.tcD.hit b{color:var(--tx)}
+.tcD.nod{opacity:.4}.tcD.tod{border-style:dashed}.tcD.sel{outline:2px solid #fff;outline-offset:1px}
+.tcP{display:inline-block;font-size:10px;font-weight:800;color:#fff;border-radius:6px;padding:1px 5px;line-height:1.3}.tcP.M{background:#b45309}.tcP.E{background:#1f6fe0}
+.tcR{margin:6px 0;font-size:15px}.tcR u{text-decoration:none;color:var(--ac2)}
+.tcRow{cursor:pointer}.tcRow .lt{width:10px;height:10px;margin-right:5px}.tcX{text-align:left;font-size:13px;line-height:1.6;background:#070b16}
+.tcS{color:var(--mu);margin:6px 0}.tcB0{fill:var(--ac2);opacity:.55}.tcB1{fill:#f59e0b}.tcB2{fill:#22c55e}.tcL{stroke:var(--mu);stroke-dasharray:3 3}.tcS rect{cursor:pointer}
+td small{display:block;font-size:10px;color:var(--mu)}
+.tcH{display:grid;gap:2px;font-size:9px;align-items:center}.tcH small{text-align:center;color:var(--mu)}.tcH b{color:var(--mu);font-size:10px}.tcH i{height:12px;border-radius:2px;background:var(--bd)}
+.tcH .h1{background:color-mix(in srgb,var(--ac2) 55%,transparent)}.tcH .h2{background:var(--ac2)}.tcH .h9{background:transparent;border:1px dashed var(--bd)}
+</style></head><body>
+<canvas id="coraxAmbient" aria-hidden="true"></canvas>
+<div id="coraxIntro" role="status" aria-label="Iniciando Sofist Corax">
+ <div class="coraxIntroCore">
+  <img class="coraxIntroLogo" src="icon-192.png" alt="" width="132" height="132">
+  <div class="coraxIntroName">SOFIST CORAX</div>
+  <p class="coraxIntroTag">Intelligence · Statistical System</p>
+  <div class="coraxIntroLine" aria-hidden="true"></div>
+ </div>
+</div>
 <script>try{if(localStorage.getItem("sc-ok")==="1")document.body.classList.remove("sc-boot")}catch(e){}
 setTimeout(function(){var b=document.body;if(b.classList.contains("sc-boot")){b.classList.remove("sc-boot");var g=document.getElementById("scAuthGate"),a=document.getElementById("scGateAuth");if(g){g.hidden=false;b.classList.add("sc-locked")}if(a)a.hidden=false}},15000);</script>
 
@@ -813,6 +881,9 @@ const SEED=`2025-11-18 E 2 6 8
 2026-11-17 E 3 5 5`;
 let ROWS=[],tab="res",seqX=null,seqLag=1;
 const ICONS={
+ hyd:'<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/>',
+ tci:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M13 12l-3 4h4l-3 4"/>',
+ tes:'<circle cx="12" cy="12" r="9"/><path d="M12 3L19.79 16.5H4.21Z"/><circle cx="12" cy="3" r="1.3"/><circle cx="19.79" cy="16.5" r="1.3"/><circle cx="4.21" cy="16.5" r="1.3"/><path d="M12 8.2v4.6M8.7 14.1l3.3-1.3 3.3 1.3" opacity=".55"/>',
  res:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  par:'<rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/>',
  dig:'<path d="M7 4v16M17 4v16"/><path d="M4 8l3-4 3 4M14 16l3 4 3-4"/>',
@@ -840,7 +911,7 @@ const ICONS={
  pun:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
  tbl:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'
 };
-const TABS=[["res","Resumen"],["par","00–99"],["dig","Decena/Terminal"],["seq","Secuencias"],["dia","Días"],["gra","Gráfica"],["pro","Pronóstico"],["sum","Patrones"],["atr","Atrasados"],["evi","Descartar"],["sem","Semáforo"],["rac","Rachas"],["ind","Independencia"],["int","Intervalos"],["des","Lista de descartes"],["que","Los que quedan"],["rng","Intervalos A–D"],["tbl","10 Tablas"],["pun","Puntuación"],["pk4","Pick 4 → Pick 3"],["mc","Monte Carlo"],["est","Estabilidad"],["pal","Palomitas"],["cal","Calidad"],["imp","Datos"],["p4","Pick 4"]];
+const TABS=[["res","Resumen"],["par","00–99"],["dig","Decena/Terminal"],["seq","Secuencias"],["dia","Días"],["gra","Gráfica"],["pro","Pronóstico"],["sum","Patrones"],["atr","Atrasados"],["evi","Descartar"],["sem","Semáforo"],["rac","Rachas"],["ind","Independencia"],["int","Intervalos"],["des","Lista de descartes"],["que","Los que quedan"],["rng","Intervalos A–D"],["tbl","10 Tablas"],["pun","Puntuación"],["hyd","Hydrock Protocol"],["tes","Tesla Secuence"],["tci","Tesla Calendar"],["pk4","Pick 4 → Pick 3"],["mc","Monte Carlo"],["est","Estabilidad"],["pal","Palomitas"],["cal","Calidad"],["imp","Datos"],["p4","Pick 4"]];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function load(){
  let r=[];try{r=JSON.parse(localStorage.getItem("p3rows")||"[]")}catch(e){}
@@ -879,7 +950,8 @@ function balls(x){return [...x.n].map(c=>`<span class="ball">${c}</span>`).join(
 function chi(counts){const n=counts.reduce((a,b)=>a+b,0),e=n/counts.length;return counts.reduce((s,c)=>s+(c-e)**2/e,0)}
 function render(){
  const grid=$("#catGrid");
- if(grid)grid.innerHTML=TABS.map(([k,v])=>`<button type="button" class="catTile${k===tab?" on":""}${k==="p4"?" sec":""}" data-tab="${k}" role="tab" aria-selected="${k===tab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg><span>${v}</span></button>`).join("");
+ let hydOk=null;try{hydOk=hydStatus()}catch(e){}
+ if(grid)grid.innerHTML=TABS.map(([k,v])=>`<button type="button" class="catTile${k===tab?" on":""}${k==="p4"?" sec":""}${k==="hyd"&&hydOk===true?" hydok":""}" data-tab="${k}" role="tab" aria-selected="${k===tab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg><span>${v}</span></button>`).join("");
  const v=$("#view"),R=filtered();
  updAcc(R);
  $("#status").textContent=tab==="p4"?(ROWS4.length?`Pick 4 · ${ROWS4.length} sorteos guardados · analizando ${filtered4().length}`:"Pick 4 · sin datos todavía"):(ROWS.length?`${ROWS.length} sorteos guardados · analizando ${R.length}`:"Sin datos todavía");
@@ -978,10 +1050,28 @@ function p3Crit(T,date,asOf){
  if(T.length>=30){const t20=top20(scores(T,date).s);add("Top 20 del Pronóstico",t20,id,{pr:1,act:sg,pe:t20.length/100})}
  return out;
 }
+const P3_OUT=/^(Par \(00–99\) más frecuente|Top 10 pares más frecuentes|Top 3 pares del )/;
 function p3Stats(T,L){
  /* T = sorteos anteriores al último (el último resultado queda fuera de todos los cálculos) */
  const lp=+two(L);
- return p3Crit(T,L.d,ord(L)).map(c=>({name:c.name,pred:c.pred,ok:!!c.fn(lp),act:c.act(lp),pe:c.pe}));
+ return p3Crit(T,L.d,ord(L)).filter(c=>!P3_OUT.test(c.name)).map(c=>({name:c.name,pred:c.pred,ok:!!c.fn(lp),act:c.act(lp),pe:c.pe}));
+}
+/* Las 15 estadísticas que más aciertan: % de acierto en los últimos 100 sorteos (misma prueba que Palomitas) */
+function p3Top(R){
+ const L=R[R.length-1],st=p3Stats(R.slice(0,-1),L);let rate=new Map(),N=0;
+ try{
+  const all=allDraw(),n=all.length,W=R.length;N=Math.min(100,n-30);
+  if(N>=20){
+   const sig="top15_"+hashRows(all)+"_"+W+"_"+N+"_"+$("#fDraw").value;rate=CACHE[sig];
+   if(!rate){rate=new Map();
+    for(let i=n-N;i<n;i++){const T=all.slice(Math.max(0,i-(W-1)),i);if(T.length<20)continue;
+     p3Stats(T,all[i]).forEach(x=>{const k=palKey(x.name);let o=rate.get(k);if(!o){o={n:0,h:0};rate.set(k,o)}o.n++;if(x.ok)o.h++})}
+    CACHE[sig]=rate}
+  }
+ }catch(e){rate=new Map()}
+ const rt=x=>{const o=rate.get(palKey(x.name));return o&&o.n>=10?o:null};
+ const top=st.map((x,i)=>({...x,i,o:rt(x)})).sort((a,b)=>(b.o?b.o.h/b.o.n:-1)-(a.o?a.o.h/a.o.n:-1)||a.i-b.i).slice(0,15);
+ return{top,N};
 }
 /* Puntuación 0–100 de cada número para el próximo sorteo: % de criterios de frecuencia que lo señalan */
 function p3Score(R){
@@ -994,7 +1084,7 @@ const accCls=p=>p<40?"r":p<60?"y":"g";
 function updAcc(R){
  const el=$("#accBar");if(!el)return;
  let n=0,ok=0,L=null;
- if(R.length>=8){try{L=R[R.length-1];const st=p3Stats(R.slice(0,-1),L);n=st.length;ok=st.filter(s=>s.ok).length}catch(e){n=0}}
+ if(R.length>=8){try{L=R[R.length-1];const st=p3Top(R).top;n=st.length;ok=st.filter(s=>s.ok).length}catch(e){n=0}}
  if(!n){el.className="card accBar";el.innerHTML=`<div class="accTop"><b>Estadísticas aceptadas</b><span class="note">Sin datos suficientes en este rango</span></div><div class="accTrack"><div class="accFill" style="width:0"></div></div>`;return}
  const p=ok/n*100,c=accCls(p);
  el.className="card accBar "+c;
@@ -1002,12 +1092,12 @@ function updAcc(R){
 }
 function p3Est(R){
  if(R.length<8)return "";
- const L=R[R.length-1],st=p3Stats(R.slice(0,-1),L),ok=st.filter(s=>s.ok).length;
- return `<div class="card"><h2>Estadísticas vs. último resultado</h2>
+ const L=R[R.length-1],tp=p3Top(R),st=tp.top,ok=st.filter(s=>s.ok).length;
+ return `<div class="card"><h2>Las ${st.length} estadísticas que más aciertan · último resultado</h2>
  <div style="margin:6px 0">${two2(L)} <span class="note">${L.d} · ${L.t==="M"?"Midday":"Evening"}</span></div>
  <div class="p4sum"><strong class="accc ${accCls(ok/st.length*100)}">${ok} de ${st.length}</strong><span class="accc ${accCls(ok/st.length*100)}"><b>${Math.round(ok/st.length*100)}%</b></span><span class="note">estadísticas aceptadas</span></div>
- <p class="note">Cada estadística se calculó ignorando el último resultado: solo con los sorteos anteriores (${R.length-1} en este rango; los descartes usan todo el historial previo). ${CK_OK.replace('class="okc"','class="okc sm"')} = habría coincidido; el resto no. En los <b>Descarte</b> la palomita significa lo contrario: el resultado <b>no</b> estaba entre los números o dígitos atrasados.</p>
- ${st.map(s=>`<div class="stRow${s.ok?" ok":""}">${s.ok?CK_OK:CK_NO}<div class="tx"><b>${s.name}</b><span>Predicción: ${s.pred}</span></div><div class="res">${s.act}</div></div>`).join("")}
+ <p class="note">${tp.N>=20?`Se muestran las ${st.length} con mayor % de acierto en los últimos ${tp.N} sorteos.`:`Faltan sorteos para ordenar por acierto; se muestran ${st.length}.`} Cada estadística se calculó ignorando el último resultado: solo con los sorteos anteriores (${R.length-1} en este rango; los descartes usan todo el historial previo). ${CK_OK.replace('class="okc"','class="okc sm"')} = habría coincidido; el resto no. En los <b>Descarte</b> la palomita significa lo contrario: el resultado <b>no</b> estaba entre los números o dígitos atrasados.</p>
+ ${st.map(s=>`<div class="stRow${s.ok?" ok":""}">${s.ok?CK_OK:CK_NO}<div class="tx"><b>${s.name}</b><span>Predicción: ${s.pred}${s.o?` · acierta ${Math.round(s.o.h/s.o.n*100)}% (${s.o.h} de ${s.o.n})`:""}</span></div><div class="res">${s.act}</div></div>`).join("")}
  <p class="note warn" style="margin-top:10px">La palomita describe lo que ya pasó: algunas estadísticas coinciden por casualidad (p. ej. un top 10 de 100 pares acierta 10% de las veces al azar). No significa que vayan a funcionar en el próximo sorteo.</p></div>`;
 }
 /* ---- Pick 3: pestaña Descartar (atrasados + qué sigue a cada número) ---- */
@@ -1767,7 +1857,7 @@ load4();
 
 /* =================== ANÁLISIS ESTADÍSTICO · 8 secciones nuevas =================== */
 const NX={dsD:1,dsT:1,indS:"n",estD:0,estP:"d",estW:30,palN:100,mcS:5000};
-const NTABS=["rng","tbl","pun","pk4","sem","rac","ind","int","des","que","mc","est","pal","cal"];
+const NTABS=["hyd","tes","tci","rng","tbl","pun","pk4","sem","rac","ind","int","des","que","mc","est","pal","cal"];
 const CACHE={};let mcCache=null,mcRun=null;
 /* ---- matemáticas básicas (sin librerías) ---- */
 function lgam(x){
@@ -1814,7 +1904,7 @@ const lvl=(p,bonf)=>p<bonf?"rd":p<0.05?"am":"ok";
 const scope=(n)=>`Analizando <b>${n}</b> sorteos según los filtros de arriba (sorteo y rango). Con más historial las pruebas tienen más potencia: prueba "Todo el historial".`;
 function nxView(t){
  try{
-  if(t==="rng")return rngView();if(t==="tbl")return tblView();if(t==="pun")return punView();if(t==="pk4")return p43View();if(t==="sem")return semView();if(t==="rac")return racView();if(t==="ind")return indView();
+  if(t==="hyd")return hydView();if(t==="tes")return tesView();if(t==="tci")return tciView();if(t==="rng")return rngView();if(t==="tbl")return tblView();if(t==="pun")return punView();if(t==="pk4")return p43View();if(t==="sem")return semView();if(t==="rac")return racView();if(t==="ind")return indView();
   if(t==="int")return intView();if(t==="des")return desView();if(t==="que")return queView();if(t==="mc")return mcView();if(t==="est")return estView();
   if(t==="pal")return palView();if(t==="cal")return calView();
  }catch(e){console.error(e);return `<div class="card warn">No se pudo calcular esta sección: ${esc(e.message||e)}. Revisa la pestaña <b>Calidad</b>: puede haber registros mal cargados.</div>`}
@@ -2079,6 +2169,7 @@ function queView(){
  <div class="card"><h2>Terminales más frecuentes</h2><p class="note">Solo los que no fueron descartados${tOut.length?` (descartado${tOut.length>1?"s":""}: ${tOut.join(", ")})`:""}.</p>${rt.map(([i,c])=>bar(i,c,mx)).join("")}</div>
  <div class="card"><h2>Tipo par/impar más frecuente</h2><p class="note">Primero la decena, luego el terminal: Par–Impar = decena par y terminal impar. “Quedan” = cuántos de los números restantes son de ese tipo.</p>${ty.map(([i,c])=>bar(TYP[i],c,ty[0][1],` · quedan ${kt[i]}`)).join("")}</div>
  <div class="card"><h2>Números que quedan, por prioridad</h2><p class="note">Ordenados por cuántos criterios cumplen. Debajo de cada número: tipo (P = par, I = impar; decena–terminal).</p>${groups}</div>
+ ${queCal()}
  <p class="note warn">Es un resumen de filtrado, no una predicción: cada número que queda tiene el mismo 1% de salir, y las frecuencias pasadas no cambian eso.</p>`;
 }
 /* ======================= 5 · SIMULACIÓN MONTE CARLO ======================= */
@@ -2390,7 +2481,8 @@ function p43View(){
  <div class="card"><h2>Últimos ${Math.min(30,rows.length)} Pick 4 y sus 3 Pick 3 siguientes</h2><p class="note">Verde = el par del Pick 3 coincide con los primeros o últimos 2 del Pick 4.</p>${show}</div>
  <p class="note warn">Es un registro de lo ocurrido. Pick 3 y Pick 4 son sorteos independientes: lo que sale en uno no influye en el otro.</p>`;
 }
-const KIDS={
+const KIDS={tci:["🧒 Explicado fácil: Tesla Calendar",["⚡ Un número es <b>Tesla</b> cuando sus dos últimas cifras son 0, 3, 6 o 9 (como 36, 90 o 03). Son 16 de los 100 posibles: 16% de probabilidad en cada sorteo.","📅 El <b>calendario</b> marca los días con Tesla, con la terminación y el horario (naranja = Midday, azul = Evening). Toca una fecha para ver el resultado completo.","🏆 El <b>ranking</b> cuenta cuántas veces salió Tesla cada día del mes (1 al 31) y qué porcentaje es. Los días 29, 30 y 31 tienen menos sorteos, por eso importa el porcentaje.","🔁 <b>Repeticiones</b> muestra qué fechas vuelven a tener Tesla en distintos meses, cada cuántos días y cuánto llevan sin salir.","⚠️ Algunos días siempre quedarán arriba solo por azar. Las luces dicen si lo observado es normal (gris), una tendencia dudosa (ámbar) o resiste pruebas estrictas (verde). Aun en verde es el pasado: el próximo sorteo sigue en 16%."]],
+
  rac:["🧒 Explicado fácil: Rachas",["🪙 Imagina que lanzas una moneda. A veces sale cara 3 veces seguidas. ¡No es magia! Eso se llama <b>racha</b>: cuando lo mismo se repite varias veces seguidas.","📏 Aquí contamos cuántas veces seguidas salió par, impar, alto, bajo o número gemelo (como 44).","🔔 La app compara con lo que pasaría si todo fuera pura suerte. Si lo que viste es parecido, el semáforo sale <b>verde</b>: todo normal.","🟠 Si sale naranja, es como ver 5 caras seguidas: raro, pero pasa. No quiere decir que el próximo vaya a ser igual."]],
  est:["🧒 Explicado fácil: Estabilidad",["🍬 Imagina una bolsa con 10 colores de caramelos mezclados. Cada color debería salir más o menos <b>1 de cada 10 veces</b>.","📈 La gráfica mira si un dígito empezó a salir mucho más o mucho menos que antes. Cada puntito es un grupo de sorteos.","🧱 Las franjas son como las paredes de un corredor: si el puntito se queda dentro, todo está normal. Si se sale un poquito, es suerte.","🔍 La raya roja marca dónde la línea cambió más. Casi siempre es solo casualidad, no que alguien cambió la bolsa."]],
  int:["🧒 Explicado fácil: Intervalos entre apariciones",["🛝 Imagina que cada número del 00 al 99 tiene su propio turno. Cada vez que sale, vuelve a empezar a contar.","⏳ El intervalo es cuántos sorteos pasan entre una aparición y la siguiente. Algunos números esperan poco y otros mucho.","🎲 Es normal que algunos esperen muchísimo: con 100 números, una espera larga puede pasar por pura suerte.","✅ La app compara las esperas reales con miles de historiales inventados al azar. Que un número esté atrasado no significa que ya le toque."]],
@@ -2400,6 +2492,255 @@ const KIDS={
 };
 function kid(t){const k=KIDS[t];return k?`<div class="card"><h2>${k[0]}</h2>${UL(k[1])}</div>`:""}
 /* =================== fin NUEVAS SECCIONES =================== */
+/* ===== Hydrock Protocol y Tesla Secuence ===== */
+const HYD={out:[0,1],keepN:20};
+NX.hydT=1;
+function hydPick(lpv,ldv,ltv,N,trim){
+ const age=(a,i)=>a[i]<0?N:N-1-a[i];
+ const rk=(a,ex)=>D10.filter(i=>!ex.includes(i)).map(i=>[i,age(a,i)]).sort((x,y)=>y[1]-x[1]||x[0]-y[0]);
+ const dOut=rk(ldv,HYD.out).slice(0,2).map(z=>z[0]),tOut=rk(ltv,HYD.out).slice(0,2).map(z=>z[0]);
+ let keep=[];
+ D10.forEach(d=>{if(HYD.out.includes(d)||dOut.includes(d))return;D10.forEach(t=>{if(HYD.out.includes(t)||tOut.includes(t))return;keep.push(d*10+t)})});
+ const full=keep.length;let cut=[];
+ if(trim&&keep.length>HYD.keepN){
+  const byAge=keep.map(v=>[v,age(lpv,v)]).sort((x,y)=>y[1]-x[1]||x[0]-y[0]);
+  cut=byAge.slice(0,keep.length-HYD.keepN).map(z=>z[0]);keep=keep.filter(v=>!cut.includes(v));
+ }
+ return{keep,dOut,tOut,cut,full};
+}
+function hydCalc(all,trim){
+ const n=all.length,key="hyd_"+hashRows(all)+"_"+trim;if(CACHE[key])return CACHE[key];
+ const lp=new Int32Array(100).fill(-1),ld=new Int32Array(10).fill(-1),lt=new Int32Array(10).fill(-1),acc=[];
+ for(let i=0;i<n;i++){
+  const v=pn(all[i]);
+  if(i>=30){const P=hydPick(lp,ld,lt,i,trim);acc.push({i,d:all[i].d,t:all[i].t,v,ok:P.keep.includes(v),k:P.keep.length})}
+  lp[v]=i;ld[Math.floor(v/10)]=i;lt[v%10]=i;
+ }
+ const next=hydPick(lp,ld,lt,n,trim);
+ return CACHE[key]={acc,next,n,lp:Array.from(lp)};
+}
+function hydStatus(){
+ const all=allDraw();if(all.length<40)return null;
+ const C=hydCalc(all,NX.hydT);return C.acc.length?C.acc[C.acc.length-1].ok:null;
+}
+function hydSvg(A,w,exp){
+ const W=700,H=210,pl=38,pr=10,pt=12,pb=22,n=A.length;
+ const pts=[];for(let j=w-1;j<n;j++){let s=0;for(let q=j-w+1;q<=j;q++)s+=A[q].ok?1:0;pts.push([j,s/w])}
+ if(pts.length<2)return"";
+ const top=Math.min(1,Math.max(.5,exp*2.2,...pts.map(p=>p[1]+.05))),X=j=>pl+j/(n-1)*(W-pl-pr),Y=v=>pt+(top-v)/top*(H-pt-pb);
+ let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Frecuencia de aceptación">`;
+ for(let g=0;g<=top+1e-9;g+=.1){s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(g).toFixed(1)}" y2="${Y(g).toFixed(1)}" stroke="var(--bd)" opacity=".6"/><text x="${pl-4}" y="${(Y(g)+4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--mu)">${Math.round(g*100)}%</text>`}
+ const line=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+ s+=`<path d="${line}L${X(pts[pts.length-1][0]).toFixed(1)} ${Y(0)}L${X(pts[0][0]).toFixed(1)} ${Y(0)}Z" fill="var(--ac2)" opacity=".13"/>`;
+ s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(exp).toFixed(1)}" y2="${Y(exp).toFixed(1)}" stroke="#f87171" stroke-dasharray="6 4" stroke-width="1.6"/><text x="${W-pr}" y="${(Y(exp)-5).toFixed(1)}" text-anchor="end" font-size="10" fill="#f87171">azar ${(exp*100).toFixed(0)}%</text>`;
+ s+=`<path d="${line}" fill="none" stroke="var(--ac2)" stroke-width="2.4"/>`;
+ s+=`<text x="${pl}" y="${H-5}" font-size="11" fill="var(--mu)">${A[0].d.slice(2)}</text><text x="${W-pr}" y="${H-5}" text-anchor="end" font-size="11" fill="var(--mu)">${A[n-1].d.slice(2)}</text></svg>`;
+ return s;
+}
+function hydView(){
+ const head=nxHead("hyd","Hydrock Protocol","Se descartan decenas y terminales 0 y 1 y las 2 decenas y 2 terminales más atrasados");
+ const all=allDraw(),n=all.length;
+ if(n<40)return head+`<div class="card">Se necesitan al menos 40 sorteos en el historial de este sorteo (hay ${n}).</div>`;
+ const trim=NX.hydT,C=hydCalc(all,trim),P=C.next,f=$("#fDraw").value,K=+$("#fRange").value;
+ const A=C.acc,E=K?A.slice(-K*(f==="A"?2:1)):A,m=E.length,last=all[n-1],lv=pn(last),la=A[A.length-1];
+ const h=E.filter(x=>x.ok).length,exp=m?E.reduce((a,x)=>a+x.k,0)/(100*m):0,rate=m?h/m:0,ci=wilson(h,m);
+ const z=m&&exp>0&&exp<1?(h-m*exp)/Math.sqrt(m*exp*(1-exp)):0,pv=p2(z);
+ const w=Math.max(5,Math.min(20,Math.floor(m/4)));
+ const age=v=>C.lp[v]<0?"nunca":(n-1-C.lp[v])+" sorteos";
+ const pills=P.keep.map(v=>`<div class="pill${v===lv?" hydLast":""}"><b>${pad(v)}</b><span>${age(v)}</span></div>`).join("");
+ const strip=A.slice(-40).map(x=>`<span class="hydBox ${x.ok?"g":"r"}" title="${x.d} ${x.t==="M"?"Midday":"Evening"} · ${pad(x.v)}"></span>`).join("");
+ const verd=Math.abs(z)<1.96?"El acierto es <b>compatible con el azar</b>: la lista no supera lo que daría elegir 20 números cualesquiera.":z>0?"El acierto está <b>por encima</b> del azar en este rango. Con tan pocos datos puede ser casualidad; verifica con más historial.":"El acierto está <b>por debajo</b> del azar en este rango.";
+ return head+`<div class="card"><h2>Último resultado</h2><div style="margin:6px 0">${two2(last)} <span class="note">${last.d} · ${last.t==="M"?"Midday":"Evening"}</span></div>
+ <div class="stRow ${la.ok?"ok":"rd"}">${la.ok?CK_OK:CK_NO}<div class="tx"><b>${la.ok?"Estaba en la lista de 20":"No estaba en la lista de 20"}</b><span>Lista calculada solo con los sorteos anteriores a ${pad(lv)}. El ícono de la categoría se pone verde cuando sí estaba.</span></div></div></div>
+ <div class="card"><h2>Los ${P.keep.length} números que quedan</h2>
+ <p class="note">Para el próximo sorteo. Debajo de cada número, cuántos sorteos lleva sin salir.</p>
+ <div class="pills">${pills}</div>
+ <p class="note" style="margin-top:10px"><b>Decenas descartadas:</b> 0, 1 y las más atrasadas ${P.dOut.join(", ")}.<br><b>Terminales descartados:</b> 0, 1 y los más atrasados ${P.tOut.join(", ")}.<br>Con solo esas reglas quedan ${P.full} números${trim&&P.cut.length?`; para llegar a 20 se quitan además los ${P.cut.length} más atrasados (${P.cut.map(pad).join(" · ")}).`:"."}</p>
+ ${nxChips("hydT",NX.hydT,[1,0],v=>v?"Recortar a 20":`Sin recortar (${P.full})`)}</div>
+ <div class="card"><h2>Frecuencia de aceptación</h2>
+ <p class="note">Cada vez que salió un número, se recalculó la lista solo con lo anterior y se anotó si estaba. Se evalúan ${m} sorteos según tus filtros (hacen falta 30 sorteos de historial previo).</p>
+ <div class="kpi4"><div><b>${h} de ${m}</b>aceptados</div><div><b>${pc1(rate)}</b>aceptación</div><div><b>${pc1(exp)}</b>esperado por azar</div><div><b>${pc1(ci[0])}–${pc1(ci[1])}</b>IC 95%</div></div>
+ ${m>=w*2?`<p class="note" style="margin-bottom:0">Aceptación móvil (ventana de ${w} sorteos) frente a la línea del azar</p>${hydSvg(E,w,exp)}`:""}
+ <p class="note" style="margin-bottom:4px">Últimos ${Math.min(40,A.length)} sorteos · <span class="hydBox g"></span> estaba <span class="hydBox r"></span> no estaba</p><div class="hydStrip">${strip}</div>
+ <div class="verd">${LT(Math.abs(z)<1.96?"ok":z>0?"am":"rd")}<span>${verd} (p = ${fp(pv)})</span></div></div>
+ ${hydCal(A)}
+ <p class="note warn">Descartar números no cambia la probabilidad: cada número sigue teniendo 1% en cada sorteo, así que una lista de 20 acierta en promedio 20% de las veces. La gráfica sirve para comprobarlo con tus datos.</p>`;
+}
+
+/* ---- Calendario mensual de aciertos (verde = acertó, rojo = falló) ---- */
+const CALS={},MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+function calCard(key,title,rows,exp,okTxt,koTxt){
+ let st=CALS[key];
+ if(!st){const l=rows.length?rows[rows.length-1].d:new Date().toISOString().slice(0,10);st=CALS[key]={y:+l.slice(0,4),m:+l.slice(5,7)-1}}
+ const cy=new Date().getFullYear(),y0=Math.min(rows.length?+rows[0].d.slice(0,4):st.y,st.y),y1=Math.max(rows.length?+rows[rows.length-1].d.slice(0,4):st.y,cy,st.y);
+ const ym=st.y+"-"+String(st.m+1).padStart(2,"0"),by={};
+ rows.forEach(r=>{if(r.d.slice(0,7)===ym)(by[+r.d.slice(8,10)]=by[+r.d.slice(8,10)]||[]).push(r)});
+ const dim=new Date(st.y,st.m+1,0).getDate(),off=(new Date(st.y,st.m,1).getDay()+6)%7,both=$("#fDraw").value==="A";
+ const now=new Date(),isNow=now.getFullYear()===st.y&&now.getMonth()===st.m;
+ const month=Object.values(by).flat(),mh=month.filter(x=>x.ok).length,me=month.length?month.reduce((a,x)=>a+(x.k!==undefined?x.k/100:exp),0)/month.length:exp;
+ let cells=[];for(let i=0;i<off;i++)cells.push(null);for(let d=1;d<=dim;d++)cells.push(d);while(cells.length%7)cells.push(null);
+ let html=`<div class="calG"><div class="calH">Sem</div>${["L","M","X","J","V","S","D"].map(x=>`<div class="calH">${x}</div>`).join("")}`;
+ for(let w=0;w<cells.length/7;w++){
+  const wk=cells.slice(w*7,w*7+7),rs=wk.filter(Boolean).flatMap(d=>by[d]||[]),wh=rs.filter(x=>x.ok).length;
+  html+=`<div class="calW">S${w+1}<small>${rs.length?wh+"/"+rs.length:"—"}</small></div>`;
+  wk.forEach(d=>{
+   if(!d){html+=`<div class="calC off"></div>`;return}
+   const dots=(by[d]||[]).map(x=>`<span class="cd ${x.ok?"g":"r"}" title="${x.d} ${x.t==="M"?"Midday":"Evening"} · ${pad(x.v)} · ${x.ok?okTxt:koTxt}">${both?x.t:""}</span>`).join("");
+   html+=`<div class="calC${isNow&&d===now.getDate()?" today":""}"><b>${d}</b><div class="calD">${dots}</div></div>`;
+  });
+ }
+ html+="</div>";
+ const yrs=[];for(let y=y0;y<=y1;y++)yrs.push(y);
+ return `<div class="card"><h2>${title}</h2>
+ <div class="calNav"><button type="button" data-calnav="${key}:-1" aria-label="Mes anterior">‹</button>
+ <select data-calsel="${key}:m" aria-label="Mes">${MESES.map((n,i)=>`<option value="${i}"${i===st.m?" selected":""}>${n}</option>`).join("")}</select>
+ <select data-calsel="${key}:y" aria-label="Año">${yrs.map(y=>`<option value="${y}"${y===st.y?" selected":""}>${y}</option>`).join("")}</select>
+ <button type="button" data-calnav="${key}:1" aria-label="Mes siguiente">›</button></div>
+ ${month.length?`<p class="note" style="margin:0 0 8px"><b>${mh} de ${month.length}</b> ${okTxt} en ${MESES[st.m]} ${st.y} (${pc1(mh/month.length)}) · esperado por azar ≈ ${pc1(me)}</p>`:`<p class="note" style="margin:0 0 8px">Sin sorteos evaluados en ${MESES[st.m]} ${st.y}.</p>`}
+ ${html}
+ <div class="calLeg"><span><span class="cd g"></span>${okTxt}</span><span><span class="cd r"></span>${koTxt}</span>${both?`<span>M = Midday · E = Evening</span>`:""}</div></div>`;
+}
+$("#view").addEventListener("click",e=>{const b=e.target.closest("[data-calnav]");if(!b)return;const [k,d]=b.dataset.calnav.split(":"),s=CALS[k];if(!s)return;const t=new Date(s.y,s.m+(+d),1);s.y=t.getFullYear();s.m=t.getMonth();render()});
+$("#view").addEventListener("change",e=>{const b=e.target.closest("[data-calsel]");if(!b)return;const [k,f]=b.dataset.calsel.split(":"),s=CALS[k];if(!s)return;s[f]=+b.value;render()});
+function queCalc(all){
+ const n=all.length,key="que_"+hashRows(all)+"_"+NX.dsD+"_"+NX.dsT;if(CACHE[key])return CACHE[key];
+ const lp=new Int32Array(100).fill(-1),ld=new Int32Array(10).fill(-1),lt=new Int32Array(10).fill(-1),acc=[];
+ const bad=N=>{const age=(a,i)=>a[i]<0?N:N-1-a[i],rk=(a,len)=>Array.from({length:len},(_,i)=>[i,age(a,i)]).sort((x,y)=>y[1]-x[1]||x[0]-y[0]),b=new Set();
+  rk(lp,100).slice(0,20).forEach(z=>b.add(z[0]));rk(ld,10).slice(0,NX.dsD).forEach(z=>D10.forEach(t=>b.add(z[0]*10+t)));rk(lt,10).slice(0,NX.dsT).forEach(z=>D10.forEach(d=>b.add(d*10+z[0])));return b};
+ for(let i=0;i<n;i++){const v=pn(all[i]);
+  if(i>=30){const b=bad(i);acc.push({d:all[i].d,t:all[i].t,v,ok:!b.has(v),k:100-b.size})}
+  lp[v]=i;ld[Math.floor(v/10)]=i;lt[v%10]=i}
+ return CACHE[key]={acc};
+}
+const queCal=()=>{const all=allDraw();return all.length<40?"":calCard("que","Calendario de aciertos · Los que quedan",queCalc(all).acc,0,"estaba entre los que quedan","había sido descartado")};
+const hydCal=A=>calCard("hyd","Calendario de aciertos · Hydrock",A,0,"estaba en la lista","no estaba");
+const tesCal=()=>calCard("tes","Calendario de aciertos · Tesla",allDraw().map(x=>({d:x.d,t:x.t,v:pn(x),ok:TESN.includes(pn(x)),k:16})),.16,"fue número Tesla","no fue Tesla");
+const TES=[0,3,6,9],TESN=[];TES.forEach(d=>TES.forEach(t=>TESN.push(d*10+t)));
+function tesView(){
+ const head=nxHead("tes","Tesla Secuence","Solo números cuya decena y terminal son 0, 3, 6 o 9 (16 números)");
+ const R=F3(),n=R.length;
+ if(n<8)return head+`<div class="card">Se necesitan al menos 8 sorteos en este rango (hay ${n}).</div>`;
+ const c=cnt(R),all=allDraw(),N=all.length,lp=Array(100).fill(-1);all.forEach((x,i)=>{lp[pn(x)]=i});
+ const r30=cnt(R.slice(-30)),hit=TESN.reduce((a,v)=>a+c[v],0),exp=n*0.16;
+ const rows=TESN.map(v=>({v,c:c[v],r:r30[v],a:lp[v]<0?null:N-1-lp[v]})).sort((a,b)=>b.c-a.c||a.v-b.v);
+ const mx=Math.max(1,rows[0].c),S=n>=8?p3Score(R):null,pct=v=>S&&S.crit.length?S.sc[v].pct:null;
+ const hm=`<tr><th></th>${TES.map(t=>`<th>${t}</th>`).join("")}</tr>`+TES.map(d=>`<tr><th>${d}</th>${TES.map(t=>{const v=d*10+t;return `<td style="background:rgba(30,123,255,${(c[v]/mx*.65).toFixed(2)})"><b>${pad(v)}</b><br><span class="note">${c[v]}</span></td>`}).join("")}</tr>`).join("");
+ const cell=v=>{const p=pct(v);return p===null?"":`<div class="punCell ${punCls(p)}"><b>${pad(v)}</b><small>${Math.round(p)}%</small></div>`};
+ const last=R[n-1],lv=pn(last),isT=TESN.includes(lv);
+ return head+`<div class="card"><h2>Resumen</h2><div class="kpi"><div><b>${hit}</b>salieron de 16 Tesla</div><div><b>${pcs(hit,n)}</b>de los ${n} sorteos</div><div><b>${pad(rows[0].v)}</b>el que más sale (${rows[0].c})</div></div>
+ <p class="note">Por azar se esperan ≈ ${exp.toFixed(1)} sorteos (16%) con ambos dígitos en {0, 3, 6, 9}. El último resultado, ${pad(lv)}, ${isT?"sí":"no"} fue un número Tesla.</p></div>
+ <div class="card"><h2>Los 16 números Tesla</h2><p class="note">Fila = decena, columna = terminal. Más oscuro = salió más veces.</p><div class="sc"><table style="text-align:center">${hm}</table></div></div>
+ <div class="card"><h2>Los que más salen</h2>${bars(rows.map(o=>o.c),rows.map(o=>pad(o.v)),v=>`${v} (${pcs(v,n)})`)}
+ <p class="note">Esperado por azar: ${(n/100).toFixed(1)} veces cada uno.</p></div>
+ <div class="card"><h2>Detalle</h2><div class="sc"><table><tr><th>Núm</th><th>Salió</th><th>Últ. 30</th><th>Atraso</th></tr>${rows.map(o=>`<tr><th>${pad(o.v)}</th><td>${o.c}</td><td>${o.r}</td><td>${o.a===null?"nunca":o.a}</td></tr>`).join("")}</table></div></div>
+ ${S&&S.crit.length?`<div class="card"><h2>Puntuación de los 16 números</h2><div class="punLeg"><span class="punDot r"></span>Rojo menos de 30% <span class="punDot y"></span>Amarillo 30–59% <span class="punDot g"></span>Verde 60% o más</div>
+ <div class="tesGrid">${TESN.map(cell).join("")}</div><p class="note">Misma puntuación de la categoría Puntuación: % de estadísticas de frecuencia que señalan a cada número.</p></div>`:""}
+ ${tesCal()}
+ <p class="note warn">Es un conteo de lo que ya salió: estos 16 números tienen 1% cada uno, igual que el resto.</p>`;
+}
+const punCls=p=>p<30?"r":p<60?"y":"g";
+/* ===== TESLA CALENDAR INTELLIGENCE · solo lectura sobre ROWS (mismos datos de Firestore); no escribe nada en la nube ===== */
+const TCI={sub:"cal",sort:"n",per:0,y:0,m:0,sel:"",day:0},LF=[0],TCI_SUB=[["cal","Calendario"],["rk","Ranking"],["rep","Repeticiones"],["per","Períodos"]];
+const tciRows=f=>sorted().filter(x=>ok3(x)&&(f==="A"||x.t===f)),isTes=x=>TESN.includes(pn(x));
+const dnum=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5,mIdx=s=>+s.slice(0,4)*12+ +s.slice(5,7)-1;
+const lfa=n=>{for(let i=LF.length;i<=n;i++)LF[i]=LF[i-1]+Math.log(i);return LF[n]};
+function binP(k,n,p=.16){if(!n)return 1;const l=i=>lfa(n)-lfa(i)-lfa(n-i)+i*Math.log(p)+(n-i)*Math.log(1-p),t=l(k)+1e-9;let s=0;for(let i=0;i<=n;i++){const v=l(i);if(v<=t)s+=Math.exp(v)}return Math.min(1,s)}
+/* nivel: 2 = p<0.01 y resiste Bonferroni (m pruebas); 1 = p<0.05 sin corrección; 0 = compatible con azar */
+const tLv=(p,m)=>p<Math.min(.01,.05/m)?2:p<.05?1:0,TLN=["Compatible con el azar","Tendencia observada","Patrón estadísticamente demostrado"],TLC=["gy","am","ok"];
+const pcT=(k,n)=>n?(k/n*100).toFixed(1)+"%":"—",DS=x=>x==="M"?"Midday":"Evening";
+function tciAn(R){
+ const key="tci_"+hashRows(R);if(CACHE[key])return CACHE[key];
+ const D=Array.from({length:32},()=>({n:0,k:0,nM:0,kM:0,nE:0,kE:0,ms:new Set(),mo:new Set(),mc:{},h:[]})),by={};let K=0;
+ R.forEach(x=>{const s=D[+x.d.slice(8)],y=x.d.slice(0,7),M=x.t==="M";(by[x.d]=by[x.d]||[]).push(x);
+  s.n++;s.mo.add(y);s.mc[y]=(s.mc[y]||0)+1;M?s.nM++:s.nE++;
+  if(isTes(x)){K++;s.k++;s.ms.add(y);s.h.push(x);M?s.kM++:s.kE++}});
+ const ds=D.map((s,d)=>d&&s.n?d:0).filter(Boolean);
+ ds.forEach(d=>{const s=D[d];s.d=d;s.r=s.k/s.n;s.p=binP(s.k,s.n);s.lv=tLv(s.p,ds.length)});
+ return CACHE[key]={D,dd:ds,K,N:R.length,by,last:R.length?R[R.length-1].d:""};
+}
+function tciView(){
+ const head=nxHead("tci","Tesla Calendar Intelligence","Cuándo aparecen los 16 números Tesla (decena y terminal con 0, 3, 6 o 9) según el día del mes");
+ const f=$("#fDraw").value,R=tciRows(f);
+ if(R.length<30)return head+`<div class="card">Se necesitan al menos 30 sorteos (hay ${R.length}). Actualiza los resultados o importa datos en <b>Datos</b>.</div>`;
+ const A=tciAn(R),nd=new Set(R.filter(isTes).map(x=>x.d)).size;
+ const ch=(k,cur,a)=>`<div class="chips">${a.map(([v,l])=>`<button type="button" class="chip${String(v)===String(cur)?" on":""}" data-tci="${k}:${v}">${l}</button>`).join("")}</div>`;
+ const body=TCI.sub==="rk"?tciRkV(f,ch):TCI.sub==="rep"?tciRepV(f,ch):TCI.sub==="per"?tciPerV(f):tciCalV(R,A);
+ return head+`<div class="card"><div class="kpi"><div><b>${A.K}</b>Tesla en ${A.N} sorteos</div><div><b>${pcT(A.K,A.N)}</b>esperado 16%</div><div><b>${nd}</b>fechas con Tesla</div></div>
+ ${ch("draw",f,[["A","Midday + Evening"],["M","Midday"],["E","Evening"]])}${ch("sub",TCI.sub,TCI_SUB)}</div>${body}
+ <p class="note warn">Es un conteo de lo que ya salió. Cada sorteo tiene siempre 16% de probabilidad de Tesla, sin importar el día: nada de aquí garantiza resultados futuros.</p>`;
+}
+function tciCalV(R,A){
+ if(!TCI.y){const l=R[R.length-1].d;TCI.y=+l.slice(0,4);TCI.m=+l.slice(5,7)-1}
+ const y=TCI.y,m=TCI.m,ym=y+"-"+pad(m+1),dim=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,td=todayStr();
+ const y0=Math.min(+R[0].d.slice(0,4),y),y1=Math.max(+R[R.length-1].d.slice(0,4),y),mr=R.filter(x=>x.d.startsWith(ym)),mt=mr.filter(isTes);
+ let c=["L","M","X","J","V","S","D"].map(x=>`<u>${x}</u>`).join("")+"<i></i>".repeat(off);
+ for(let d=1;d<=dim;d++){const dt=ym+"-"+pad(d),rs=A.by[dt]||[];
+  c+=`<button type="button" class="tcD${rs.some(isTes)?" hit":""}${rs.length?"":" nod"}${dt===td?" tod":""}${dt===TCI.sel?" sel":""}" data-tci="pick:${dt}"><b>${d}</b>${rs.filter(isTes).map(x=>`<span class="tcP ${x.t}">${two(x)}</span>`).join("")}</button>`}
+ const yrs=[];for(let i=y0;i<=y1;i++)yrs.push(i);
+ return `<div class="card"><h2>Calendario Tesla</h2><div class="calNav"><button type="button" data-tci="nav:-1" aria-label="Mes anterior">‹</button><select data-tcisel="m" aria-label="Mes">${MESES.map((n,i)=>`<option value="${i}"${i===m?" selected":""}>${n}</option>`).join("")}</select><select data-tcisel="y" aria-label="Año">${yrs.map(v=>`<option${v===y?" selected":""}>${v}</option>`).join("")}</select><button type="button" data-tci="nav:1" aria-label="Mes siguiente">›</button></div>
+ <p class="note" style="margin:0 0 8px"><b>${new Set(mt.map(x=>x.d)).size} días con Tesla</b> · ${mt.length} apariciones en ${mr.length} sorteos${mr.length?` (${pcT(mt.length,mr.length)})`:""} · esperado 16%</p>
+ <div class="tcG">${c}</div><div class="calLeg"><span><span class="tcP M">36</span>Midday</span><span><span class="tcP E">09</span>Evening</span><span>El número es la terminación Tesla</span></div></div>
+ <div class="card" id="tciDet">${tciDet(A)}</div>`;
+}
+function tciDet(A){
+ const dt=TCI.sel;if(!dt)return `<h2>Detalle de la fecha</h2><p class="note">Toca una fecha del calendario para ver sus resultados y cómo se comporta ese día del mes.</p>`;
+ const d=+dt.slice(8),s=A.D[d],rs=A.by[dt]||[],pd=[...new Set(s.h.filter(x=>x.d<dt).map(x=>x.d))];
+ return `<h2>${d} de ${MESES[+dt.slice(5,7)-1]} ${dt.slice(0,4)}</h2>
+ ${rs.length?rs.map(x=>`<div class="tcR"><span class="tcP ${x.t}">${DS(x.t)}</span> <b>${x.n[0]}${isTes(x)?`<u>${two(x)}</u>`:two(x)}</b> ${isTes(x)?`· <b>Tesla ${two(x)}</b>`:"· no es Tesla"}</div>`).join(""):`<p class="note">Sin sorteos registrados en esta fecha.</p>`}
+ ${s.n?`<p class="note" style="margin-top:8px">Todos los días ${d} del historial: <b>${s.k} Tesla en ${s.n} sorteos (${pcT(s.k,s.n)})</b>, con Tesla en ${s.ms.size} de ${s.mo.size} meses. ${LT(TLC[s.lv])} ${TLN[s.lv]} (p = ${fp(s.p)}).${pd.length?` Tesla anterior en un día ${d}: ${pd[pd.length-1]} (hace ${dnum(dt)-dnum(pd[pd.length-1])} días).`:""}</p>`:""}`;
+}
+function tciChart(A){
+ const mx=Math.max(.3,...A.dd.map(d=>A.D[d].r))*1.1,H=80,e=H-.16/mx*H;
+ return `<svg class="tcS" viewBox="0 0 320 ${H+14}" style="width:100%" role="img" aria-label="Porcentaje de Tesla por día del mes">${A.dd.map(d=>{const s=A.D[d],h=s.r/mx*H;return `<rect class="tcB${s.lv}" data-tci="day:${d}" x="${(d-1)*10+1}" y="${H-h}" width="8" height="${h}"/>`}).join("")}<line class="tcL" x1="0" x2="320" y1="${e}" y2="${e}"/><text x="2" y="${e-2}" font-size="7" fill="currentColor">16%</text>${[1,5,10,15,20,25,31].map(d=>`<text x="${(d-1)*10+5}" y="${H+10}" font-size="7" text-anchor="middle" fill="currentColor">${d}</text>`).join("")}</svg>`;
+}
+function tciDayDet(s,c){
+ const w=wilson(s.k,s.n),t={};s.h.forEach(x=>t[two(x)]=(t[two(x)]||0)+1);
+ return `<b>Día ${s.d}</b>: ${s.k} Tesla en ${s.n} sorteos (${pcT(s.k,s.n)}); por azar ≈ ${(s.n*.16).toFixed(1)}. IC 95%: ${pc1(w[0])}–${pc1(w[1])} · p = ${fp(s.p)} · ${TLN[s.lv]}.<br>Midday ${c.kM}/${c.nM} (${pcT(c.kM,c.nM)}) · Evening ${c.kE}/${c.nE} (${pcT(c.kE,c.nE)})<br>Meses con Tesla: ${s.ms.size>12?"… ":""}${[...s.ms].slice(-12).join(", ")||"ninguno"}<br>Terminaciones: ${Object.entries(t).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k}×${v}`).join(" · ")||"—"}<br>Resultados recientes: ${s.h.slice(-10).reverse().map(x=>`${x.d.slice(2)} ${x.t} ${x.n}`).join(" · ")||"—"}`;
+}
+function tciRkV(f,ch){
+ const all=tciRows(f),Rp=TCI.per?all.slice(-TCI.per):all,A=tciAn(Rp),AC=f==="A"?A:tciAn(tciRows("A").filter(x=>x.d>=Rp[0].d));
+ const L=A.dd.map(d=>A.D[d]).sort(TCI.sort==="d"?(a,b)=>a.d-b.d:TCI.sort==="p"?(a,b)=>b.r-a.r||b.n-a.n:(a,b)=>b.k-a.k||b.r-a.r||a.d-b.d),avg=Rp.length/A.dd.length;
+ const row=s=>{const c=AC.D[s.d];return `<tr class="tcRow" data-tci="day:${s.d}"><th>${LT(TLC[s.lv])}${s.d}</th><td>${s.k}</td><td>${pcT(s.k,s.n)}</td><td>${s.ms.size}/${s.mo.size}</td><td>${c.kM}/${c.nM}</td><td>${c.kE}/${c.nE}</td></tr>`+(TCI.day===s.d?`<tr><td colspan="6" class="tcX">${tciDayDet(s,c)}</td></tr>`:"")};
+ return `<div class="card"><h2>Ranking de días del mes</h2><p class="note">Últimos sorteos analizados (por sorteo, no por día):</p>${ch("per",TCI.per,[[30,"30"],[90,"90"],[180,"180"],[365,"365"],[0,"Todo"]])}${ch("sort",TCI.sort,[["n","Cantidad"],["p","Porcentaje"],["d","Día"]])}
+ ${avg<8?`<p class="note warn">Con ${Rp.length} sorteos cada día tiene unos ${avg.toFixed(1)}: muestra muy pequeña, casi todo es casualidad.</p>`:""}${tciChart(A)}
+ <div class="sc"><table><tr><th>Día</th><th>Tesla</th><th>%</th><th>Meses</th><th>Midday</th><th>Evening</th></tr>${L.map(row).join("")}</table></div>
+ <p class="note">${LT("gy")} compatible con el azar · ${LT("am")} tendencia observada (p &lt; 0.05; al comparar 31 días suele ser casualidad) · ${LT("ok")} demostrado (p &lt; 0.01 y resiste la corrección de Bonferroni). "Meses" = meses con Tesla ese día / meses con sorteos. Toca un día para ver sus resultados.</p></div>${tciIntel(f)}`;
+}
+function tciRepV(f,ch){
+ const all=tciRows(f),Rp=TCI.per?all.slice(-TCI.per):all,A=tciAn(Rp);
+ const L=A.dd.map(d=>{const s=A.D[d],ds=[...new Set(s.h.map(x=>x.d))],g=ds.slice(1).map((v,i)=>dnum(v)-dnum(ds[i])),mi=[...s.ms].map(mIdx).sort((a,b)=>a-b);let st=0,b=0;mi.forEach((v,i)=>{st=i&&v===mi[i-1]+1?st+1:1;b=Math.max(b,st)});
+  return{d,s,b,ex:Object.values(s.mc).reduce((a,c)=>a+1-Math.pow(.84,c),0),avg:g.length?Math.round(g.reduce((a,v)=>a+v,0)/g.length):null,since:ds.length?dnum(A.last)-dnum(ds[ds.length-1]):null}})
+  .filter(o=>o.s.ms.size>=2).sort((a,b)=>b.s.ms.size-a.s.ms.size||b.s.ms.size/b.s.mo.size-a.s.ms.size/a.s.mo.size||a.d-b.d).slice(0,12);
+ const ms=[...new Set(Rp.map(x=>x.d.slice(0,7)))].slice(-12),hm=d=>ms.map(y=>{const s=A.D[d];return `<i class="h${s.mc[y]?Math.min(s.h.filter(x=>x.d.startsWith(y)).length,2):9}"></i>`}).join("");
+ return `<div class="card"><h2>Fechas que se repiten entre meses</h2><p class="note">Un mismo día del mes con Tesla en meses distintos. "Esperado" = meses con Tesla que se verían solo por azar.</p>${ch("per",TCI.per,[[90,"90"],[180,"180"],[365,"365"],[0,"Todo"]])}
+ ${L.length?`<div class="sc"><table><tr><th>Día</th><th>Meses</th><th>Esperado</th><th>Cada (días)</th><th>Racha</th><th>Hace (días)</th></tr>${L.map(o=>`<tr><th>${o.d}</th><td>${o.s.ms.size}/${o.s.mo.size}</td><td>${o.ex.toFixed(1)}</td><td>${o.avg??"—"}</td><td>${o.b}</td><td>${o.since}</td></tr>`).join("")}</table></div><p class="note">"Cada" = días promedio entre apariciones de ese día · "Racha" = meses seguidos con Tesla · "Hace" = días desde la última aparición hasta el último sorteo. Que lleve mucho sin salir no la hace más probable.</p>`:`<p class="note">Todavía no hay días con Tesla en 2 o más meses en este rango.</p>`}</div>
+ <div class="card"><h2>Mapa día × mes</h2><p class="note">Últimos ${ms.length} meses (el más reciente a la derecha, número de mes arriba). Claro = 1 Tesla, intenso = 2 o más, vacío = sin Tesla, punteado = sin sorteo.</p>
+ <div class="tcH" style="grid-template-columns:20px repeat(${ms.length},1fr)"><span></span>${ms.map(y=>`<small>${+y.slice(5)}</small>`).join("")}${A.dd.map(d=>`<b>${d}</b>${hm(d)}`).join("")}</div></div>`;
+}
+function tciPerV(f){
+ const S={M:tciRows("M"),E:tciRows("E"),A:tciRows("A")},cell=(R,n)=>{const r=n?R.slice(-n):R,k=r.filter(isTes).length;return r.length?`${LT(TLC[tLv(binP(k,r.length),15)])}${pcT(k,r.length)}<small>${k}/${r.length}</small>`:"—"};
+ return `<div class="card"><h2>Comparación histórica</h2><p class="note">Cada período toma los últimos N sorteos de cada horario; el combinado es Midday + Evening juntos. Esperado por azar: 16%.</p><div class="sc"><table><tr><th>Período</th><th>Midday</th><th>Evening</th><th>Combinado</th></tr>${[[30,"30 sorteos"],[90,"90 sorteos"],[180,"180 sorteos"],[365,"365 sorteos"],[0,"Historial completo"]].map(([n,l])=>`<tr><th>${l}</th><td>${cell(S.M,n)}</td><td>${cell(S.E,n)}</td><td>${cell(S.A,n)}</td></tr>`).join("")}</table></div>
+ <p class="note">${LT("gy")} compatible con el azar · ${LT("am")} tendencia observada · ${LT("ok")} demostrado (corregido por las 15 comparaciones). Con pocos sorteos el porcentaje salta mucho solo por azar.</p></div>${tciIntel(f)}`;
+}
+function tciIntel(f){
+ const R=tciRows(f),A=tciAn(R),x=A.dd.reduce((a,d)=>{const s=A.D[d],e=s.n*.16;return a+(s.k-e)**2/(e*.84)},0),px=chiP(x,A.dd.length);
+ const M=tciRows("M"),E=tciRows("E"),kM=M.filter(isTes).length,kE=E.filter(isTes).length;
+ let z=null,pz=1;if(M.length>=30&&E.length>=30){const pp=(kM+kE)/(M.length+E.length),se=Math.sqrt(pp*(1-pp)*(1/M.length+1/E.length));z=se?(kM/M.length-kE/E.length)/se:0;pz=p2(z)}
+ let c=0;for(let i=R.length-1;i>=0&&!isTes(R[i]);i--)c++;
+ const li=p=>LT(TLC[tLv(p,1)]);
+ return `<div class="card"><h2>Lectura estadística</h2>${UL([
+  `${li(px)} <b>¿Los días del mes se comportan igual?</b> Prueba conjunta χ² = ${x.toFixed(1)}, p = ${fp(px)}. ${px<.05?"Hay diferencias entre días en este historial; falta ver si resisten la corrección y si se mantienen con datos nuevos.":"No hay evidencia de que unos días concentren más Tesla que otros: lo que ves es la variación normal del azar."}`,
+  z===null?"Midday vs Evening: faltan datos (30 sorteos de cada uno).":`${li(pz)} <b>Midday vs Evening:</b> ${pcT(kM,M.length)} frente a ${pcT(kE,E.length)} (p = ${fp(pz)}). ${pz<.05?"Diferencia mayor de la esperable por azar.":"Diferencia compatible con el azar."}`,
+  `<b>Racha actual:</b> ${c} sorteos sin Tesla. Por azar eso ocurre ${(Math.pow(.84,c)*100).toFixed(1)}% de las veces, pero el próximo sorteo sigue teniendo 16%: no "le toca".`])}
+ <p class="note warn">Tendencia observada = algo visto en el pasado que puede ser casualidad. Patrón demostrado = resiste pruebas rigurosas con los datos actuales. Ninguno predice el futuro.</p></div>`;
+}
+$("#view").addEventListener("click",e=>{const b=e.target.closest("[data-tci]");if(!b)return;const i=b.dataset.tci.indexOf(":"),k=b.dataset.tci.slice(0,i),v=b.dataset.tci.slice(i+1);
+ if(k==="draw"){setQuickDraw(v);return}
+ if(k==="sub"||k==="sort")TCI[k]=v;else if(k==="per")TCI.per=+v;else if(k==="day")TCI.day=TCI.day===+v?0:+v;else if(k==="pick")TCI.sel=v;
+ else if(k==="nav"){const t=new Date(TCI.y,TCI.m+ +v,1);TCI.y=t.getFullYear();TCI.m=t.getMonth()}
+ render();if(k==="pick")$("#tciDet")?.scrollIntoView({block:"nearest",behavior:"smooth"})});
+$("#view").addEventListener("change",e=>{const b=e.target.closest("[data-tcisel]");if(!b)return;TCI[b.dataset.tcisel]=+b.value;render()});
+
 /* ---- Puntuación de números ---- */
 let punSort="num",punSel=null;
 function punView(){
@@ -2408,16 +2749,16 @@ function punView(){
  if(R.length<8)return head+`<div class="card">Se necesitan al menos 8 sorteos en este rango (hay ${R.length}).</div>`;
  const S=p3Score(R),K=S.crit.length;
  if(!K)return head+`<div class="card">No hay estadísticas suficientes para puntuar con este rango.</div>`;
- const cls=S.sc.map(o=>accCls(o.pct)),nr=cls.filter(c=>c==="r").length,ny=cls.filter(c=>c==="y").length,ng=cls.filter(c=>c==="g").length;
+ const cls=S.sc.map(o=>punCls(o.pct)),nr=cls.filter(c=>c==="r").length,ny=cls.filter(c=>c==="y").length,ng=cls.filter(c=>c==="g").length;
  const mean=S.sc.reduce((a,o)=>a+o.pct,0)/100;
  let list=S.sc.slice();if(punSort==="pts")list.sort((a,b)=>b.pct-a.pct||a.v-b.v);
  if(punSel===null||!S.sc[punSel])punSel=S.sc.slice().sort((a,b)=>b.pct-a.pct||a.v-b.v)[0].v;
- const sel=S.sc[punSel],c=accCls(sel.pct);
+ const sel=S.sc[punSel],c=punCls(sel.pct);
  const btn=(k,t)=>`<button type="button" class="chip${punSort===k?" on":""}" data-punsort="${k}" aria-pressed="${punSort===k}">${t}</button>`;
- const grid=list.map(o=>`<button type="button" class="punCell ${accCls(o.pct)}${o.v===punSel?" sel":""}" data-pun="${o.v}" aria-label="Número ${pad(o.v)}: ${Math.round(o.pct)}%"><b>${pad(o.v)}</b><small>${Math.round(o.pct)}%</small></button>`).join("");
+ const grid=list.map(o=>`<button type="button" class="punCell ${punCls(o.pct)}${o.v===punSel?" sel":""}" data-pun="${o.v}" aria-label="Número ${pad(o.v)}: ${Math.round(o.pct)}%"><b>${pad(o.v)}</b><small>${Math.round(o.pct)}%</small></button>`).join("");
  const rows=S.crit.map((cr,i)=>`<div class="stRow${sel.yes[i]?" ok":""}">${sel.yes[i]?CK_OK:CK_NO}<div class="tx"><b>${cr.name}</b><span>Señala: ${cr.pred}</span></div></div>`).join("");
  return head+`<div class="card"><p class="note">${scope(R.length)} Se evalúan <b>${K}</b> estadísticas de frecuencia para el próximo sorteo (${S.date}). La puntuación de cada número es el <b>porcentaje de esas estadísticas que lo señalan</b>: 8 de 16 = 50%.</p>
- <div class="punLeg"><span class="punDot r"></span>Rojo menos de 40% <span class="punDot y"></span>Amarillo 40–59% <span class="punDot g"></span>Verde 60% o más</div>
+ <div class="punLeg"><span class="punDot r"></span>Rojo menos de 30% <span class="punDot y"></span>Amarillo 30–59% <span class="punDot g"></span>Verde 60% o más</div>
  <div class="kpi"><div><b>${ng}</b>en verde</div><div><b>${ny}</b>en amarillo</div><div><b>${nr}</b>en rojo</div></div>
  <p class="note">Promedio de los 100 números: ${mean.toFixed(1)}%. Los descartes y el Pronóstico no cuentan aquí porque no miden frecuencia.</p></div>
  <div class="card"><h2>Los 100 números</h2><div class="chips">${btn("num","Por número")}${btn("pts","Por puntuación")}</div>
@@ -2433,6 +2774,7 @@ $("#catGrid").addEventListener("click",e=>{const b=e.target.closest(".catTile");
 $("#syncTop").addEventListener("click",updateResults);
 // Al recargar (con sesión ya validada) se ejecuta solo ↻ ACTUALIZAR RESULTADOS, una vez por carga.
 window.addEventListener("sc-cloud-ready",()=>{if(window.__scAutoSync)return;window.__scAutoSync=true;setTimeout(()=>$("#syncTop")?.click(),300)});
+setTimeout(()=>{if(window.__scAutoSync)return;window.__scAutoSync=true;$("#syncTop")?.click()},900);
 function applyTheme(){const g=$("#fDraw").value==="M";document.body.classList.toggle("gold",g);document.documentElement.classList.toggle("gold",g);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=g?"#08090c":"#020512"}
 $("#fDraw").onchange=$("#fRange").onchange=()=>{applyTheme();render()};
 applyTheme();
@@ -2496,7 +2838,7 @@ if("serviceWorker" in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
 }
 </script>
-<script type="module" onerror="(function(){var g=document.getElementById('scAuthGate'),a=document.getElementById('scGateAuth'),m=document.getElementById('scGateMessage');document.body.classList.remove('sc-boot');if(g)g.hidden=false;document.body.classList.add('sc-locked');if(a)a.hidden=false;if(m){m.textContent='No se pudo cargar Firebase. Comprueba tu conexión o recarga la página.';m.classList.add('error')}})()">
+<script type="module" onerror="document.body.classList.remove('sc-boot')">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
 import {
  getAuth, setPersistence, browserLocalPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword,
@@ -2661,7 +3003,7 @@ function setGateMode(mode) {
 }
 function showGate(show) {
  if (!gate) return;
- gate.hidden = !show;
+ gate.hidden = true; show = false;
  document.body.classList.remove("sc-boot");
  document.body.classList.toggle("sc-locked", show);
 }
@@ -3100,4 +3442,28 @@ function startVip() {
  };
  showPlans();
 }
+</script>
+<script>
+(()=>{
+ const intro=document.getElementById('coraxIntro');
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const hideIntro=()=>{if(intro){intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),850)}};
+ window.setTimeout(hideIntro,reduced?450:3100);
+ const canvas=document.getElementById('coraxAmbient');
+ if(!canvas||reduced)return;
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ let w=0,h=0,dpr=1,pts=[],raf=0,last=0;
+ const makePoints=()=>{const count=Math.min(64,Math.max(24,Math.round(w*h/24000)));pts=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.19,vy:(Math.random()-.5)*.19,r:.6+Math.random()*1.35,a:.16+Math.random()*.35}))};
+ const resize=()=>{dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);makePoints()};
+ const draw=t=>{raf=0;if(document.hidden)return;if(t-last<32){raf=requestAnimationFrame(draw);return}last=t;ctx.clearRect(0,0,w,h);
+  for(let i=0;i<pts.length;i++){const p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(91,174,255,${p.a})`;ctx.fill();
+   for(let j=i+1;j<pts.length;j++){const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);if(dist<118){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(57,139,255,${(1-dist/118)*.12})`;ctx.lineWidth=.7;ctx.stroke()}}
+  }
+  raf=requestAnimationFrame(draw)
+ };
+ resize();raf=requestAnimationFrame(draw);
+ window.addEventListener('resize',resize,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else if(!raf)raf=requestAnimationFrame(draw)});
+})();
 </script></main></body></html>
