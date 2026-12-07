@@ -432,6 +432,31 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 td small{display:block;font-size:10px;color:var(--mu)}
 .tcH{display:grid;gap:2px;font-size:9px;align-items:center}.tcH small{text-align:center;color:var(--mu)}.tcH b{color:var(--mu);font-size:10px}.tcH i{height:12px;border-radius:2px;background:var(--bd)}
 .tcH .h1{background:color-mix(in srgb,var(--ac2) 55%,transparent)}.tcH .h2{background:var(--ac2)}.tcH .h9{background:transparent;border:1px dashed var(--bd)}
+
+.rojL{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.rojL span{padding:4px 8px;border-radius:8px;font-weight:700;font-size:13px;background:rgba(239,68,68,.22);border:1px solid #ef4444}.rojL.g span{background:rgba(148,163,184,.14);border-color:var(--bd);font-weight:600}
+.menuItem[hidden]{display:none}
+/* Apuestas */
+#betPage{position:fixed;inset:0;z-index:950;overflow:auto;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(18px + env(safe-area-inset-bottom,0px))}
+#betPage[hidden]{display:none}
+.bkIn{max-width:760px;margin:0 auto}
+.bkTop{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bkTop h2{margin:0;flex:1;font-size:18px}.bkWho{font-size:12px;color:var(--mu);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bkTabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.bkTabs button{white-space:nowrap;flex:1}.bkTabs button.on{background:var(--ac2);color:#15110a;border-color:var(--ac2);font-weight:800}
+.bkNav{display:flex;align-items:center;gap:8px;margin-bottom:8px}.bkNav b{flex:1;text-align:center;text-transform:capitalize}
+.bkSt{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);margin-bottom:8px}.bkSt.o{color:#4ade80;border-color:#22c55e}.bkSt.l{color:var(--mu)}
+.bkRow{border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+.bkRowH{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:13px}.bkRowH input{width:64px;padding:4px 6px}.bkRowH small{color:var(--mu);flex-basis:100%}
+.bkCells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
+.bkCell{border:1px solid var(--bd);border-radius:10px;padding:2px 3px 5px;text-align:center;background:var(--sf);min-width:0}
+.bkMark{display:block;height:20px;font-size:16px;line-height:20px}.bkMark small{font-size:10px;font-weight:800;color:#f59e0b}
+.bkCell input{width:100%;min-width:0;padding:4px 2px;text-align:center;font-size:13px}
+.bkCell input.bkN{font-size:18px;font-weight:800}
+.bkCell label{display:block;font-size:10px;color:var(--mu);margin-top:3px}
+.bkCell.win{background:rgba(34,197,94,.28);border-color:#22c55e}
+.bkCell.dia{background:rgba(59,130,246,.32);border-color:#3b82f6}
+.bkCell.p4{background:rgba(245,158,11,.25);border-color:#f59e0b}
+.bkCell.win input,.bkCell.dia input,.bkCell.p4 input{background:transparent}
+.bkPos{color:#4ade80}.bkNeg{color:#f87171}
+.bkH{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--bd);font-size:13px}
 </style></head><body>
 <canvas id="coraxAmbient" aria-hidden="true"></canvas>
 <div id="coraxIntro" role="status" aria-label="Iniciando Sofist Corax">
@@ -505,10 +530,14 @@ setTimeout(function(){var b=document.body;if(b.classList.contains("sc-boot")){b.
  <button class="menuItem" type="button" data-menu="language"><span>文</span><span><b>Idioma</b><small>Seleccionar idioma</small></span><i>›</i></button>
  <button class="menuItem" type="button" data-menu="about"><span>ⓘ</span><span><b>Acerca de la app</b><small>Información de Sofist Corax</small></span><i>›</i></button>
  <button class="menuItem" type="button" data-menu="share"><span>↗</span><span><b>Compartir aplicación</b><small>Enviar enlace de la aplicación</small></span><i>›</i></button>
+ <button class="menuItem" type="button" data-menu="bets"><span>🎯</span><span><b>Apuestas</b><small>Jugadas, ranking de bingo y dinero</small></span><i>›</i></button>
+ <button class="menuItem" type="button" data-menu="wa"><span>💬</span><span><b>Canal de WhatsApp</b><small>Síguenos y recibe novedades</small></span><i>›</i></button>
+ <button class="menuItem" type="button" data-menu="tg"><span>✈️</span><span><b>Canal de Telegram</b><small>Síguenos y recibe novedades</small></span><i>›</i></button>
  <button class="menuVip" type="button" data-menu="vip"><span aria-hidden="true">👑</span><b>Plan VIP Premium</b></button>
  <div class="menuFoot">Sofist Corax Estadistics</div>
 </aside>
 <div class="modalShade" id="menuModal" hidden><section class="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle"><button class="modalX" id="modalClose" type="button" aria-label="Cerrar">×</button><h2 id="menuModalTitle"></h2><div id="menuModalBody"></div></section></div>
+<div id="betPage" hidden role="dialog" aria-modal="true" aria-label="Apuestas"></div>
 <main>
 <div class="card accBar" id="accBar" role="button" tabindex="0" title="Toca para ver el detalle en Resumen"></div>
 <div class="card toolbar"><label><span>Sorteo</span><select id="fDraw"><option value="A">Midday + Evening</option><option value="M">Solo Midday</option><option value="E">Solo Evening</option></select></label><label><span>Rango</span><select id="fRange"><option value="0">Todo el historial</option><option value="730">Últimos 2 años</option><option value="365">Últimos 365 días</option><option value="180">Últimos 180</option><option value="100" selected>Últimos 100</option><option value="30">Últimos 30</option><option value="15">Últimos 15</option><option value="7">Últimos 7 días</option></select></label></div>
@@ -909,10 +938,41 @@ const ICONS={
  rng:'<path d="M3 12h18M3 7v10M9 8v8M15 8v8M21 7v10"/>',
  pk4:'<circle cx="5" cy="12" r="2.5"/><path d="M8 12h9M14 8l4 4-4 4"/><path d="M20 8v8" opacity=".6"/>',
  pun:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+ roj:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
  tbl:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'
 };
-const TABS=[["res","Resumen"],["par","00–99"],["dig","Decena/Terminal"],["seq","Secuencias"],["dia","Días"],["gra","Gráfica"],["pro","Pronóstico"],["sum","Patrones"],["atr","Atrasados"],["evi","Descartar"],["sem","Semáforo"],["rac","Rachas"],["ind","Independencia"],["int","Intervalos"],["des","Lista de descartes"],["que","Los que quedan"],["rng","Intervalos A–D"],["tbl","10 Tablas"],["pun","Puntuación"],["hyd","Hydrock Protocol"],["tes","Tesla Secuence"],["tci","Tesla Calendar"],["pk4","Pick 4 → Pick 3"],["mc","Monte Carlo"],["est","Estabilidad"],["pal","Palomitas"],["cal","Calidad"],["imp","Datos"],["p4","Pick 4"]];
+const TABS=[["res","Resumen"],["par","00–99"],["dig","Decena/Terminal"],["seq","Secuencias"],["dia","Días"],["gra","Gráfica"],["pro","Pronóstico"],["sum","Patrones"],["atr","Atrasados"],["evi","Descartar"],["roj","Números rojos"],["sem","Semáforo"],["rac","Rachas"],["ind","Independencia"],["int","Intervalos"],["des","Lista de descartes"],["que","Los que quedan"],["rng","Intervalos A–D"],["tbl","10 Tablas"],["pun","Puntuación"],["hyd","Hydrock Protocol"],["tes","Tesla Secuence"],["tci","Tesla Calendar"],["pk4","Pick 4 → Pick 3"],["mc","Monte Carlo"],["est","Estabilidad"],["pal","Palomitas"],["cal","Calidad"],["imp","Datos"],["p4","Pick 4"]];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* ===== Números rojos + categorías en verde ===== */
+const TESD=[2,3,6,9,12,13,16,19,23,26,29],ROJ={d:0};
+const ACC_MAP=[[/último intervalo|^Intervalo/,"rng"],[/última tabla|^Tabla/,"tbl"],[/^(Decena|Terminal) más frecuente después del \d|^Decena que sigue|^Terminal que sigue/,"seq"],[/^(Decena|Terminal) más frecuente$/,"dig"],[/^(Suma|Pares \/ impares|Tipo de pareja)/,"sum"],[/^Descarte/,"evi"],[/^Top 20 del Pronóstico/,"pro"],[/^Pick 4 reciente/,"pk4"]];
+/* Categorías con una estadística aceptada (de las 15 que cuenta la barra "Estadísticas aceptadas") + Tesla en sus días del mes */
+function accTabsNow(){const s=new Set();
+ if(TESD.includes(+todayStr().slice(8,10))){s.add("tes");s.add("tci")}
+ try{const r=rojAcc();if(r&&r.ok)s.add("roj")}catch(e){}
+ const R=filtered();if(R.length<8)return s;
+ p3Top(R).top.forEach(x=>{if(!x.ok)return;const m=ACC_MAP.find(a=>a[0].test(x.name));if(m)s.add(m[1])});
+ return s}
+function tesDayCard(t){if(t!=="tes"&&t!=="tci")return"";const d=+todayStr().slice(8,10),on=TESD.includes(d);
+ return `<div class="card" style="border-color:${on?"#22c55e":"var(--bd)"}"><h2>${on?"🟢":"⚪"} Hoy es día ${d}: ${on?"día Tesla":"no es día Tesla"}</h2><p class="note">Días del mes de los números Tesla: ${TESD.join(", ")}. En esos días la categoría se ilumina en verde.</p></div>`}
+/* Aceptada = el último resultado NO estaba entre los números que ya habían salido antes en ese mismo día del mes */
+function rojAcc(){const f=$("#fDraw").value,H=sorted().filter(x=>ok3(x)&&(f==="A"||x.t===f)),L=H[H.length-1];if(!L)return null;
+ const D=+L.d.slice(8,10),v=+two(L),P=H.filter(x=>ord(x)<ord(L)&&+x.d.slice(8,10)===D);if(!P.length)return null;
+ return{ok:!P.some(x=>+two(x)===v),v,D,n:P.length}}
+function rojView(){
+ const f=$("#fDraw").value,D=ROJ.d||+todayStr().slice(8,10);
+ const S=sorted().filter(x=>ok3(x)&&(f==="A"||x.t===f)&&+x.d.slice(8,10)===D),c=cnt(S),N=S.length,red=[],left=[];
+ c.forEach((n,v)=>(n?red:left).push(v));
+ const exp=Math.round(100*(1-Math.pow(.99,N))),a=rojAcc();
+ return (a?`<div class="card" style="border-color:${a.ok?"#22c55e":"var(--bd)"}"><h2>${a.ok?"🟢 Estadística aceptada":"⚪ No aceptada"}</h2><p class="note">El último resultado (<b>${pad(a.v)}</b>, día ${a.D} del mes) ${a.ok?"no había salido":"ya había salido"} antes en un día ${a.D} (${a.n} sorteos comparados).${a.ok?" La categoría se ilumina en verde.":""}</p></div>`:"")+
+`<div class="card"><h2>🔴 Números rojos</h2><p class="note">Números (00–99, últimos 2 dígitos del Pick 3) que <b>ya salieron</b> en un día concreto del mes, según todo el historial cargado: se descartan. Usa el filtro Sorteo; no usa el de Rango.</p>
+<div class="row"><label>Día del mes <select id="rojD">${Array.from({length:31},(_,i)=>`<option value="${i+1}"${i+1===D?" selected":""}>${i+1}</option>`).join("")}</select></label></div>
+<div class="kpi"><div><b>${N?red.length:"—"}</b>rojos (descartados)</div><div><b>${N?left.length:"—"}</b>quedan</div><div><b>${N}</b>sorteos en días ${D}</div></div></div>
+${N?`<div class="card"><h2>Descartados para el día ${D}</h2><div class="rojL">${red.map(v=>`<span>${pad(v)}${c[v]>1?"×"+c[v]:""}</span>`).join("")}</div>
+<p class="note">Con ${N} sorteos en días ${D}, solo por azar ya habrían salido ≈ ${exp} números distintos; mientras más historial cargues en Datos, más pesa la lista. Que un número ya haya salido ese día no cambia su probabilidad de salir de nuevo.</p></div>
+<div class="card"><h2>Quedan: nunca han salido en día ${D}</h2><div class="rojL g">${left.map(v=>`<span>${pad(v)}</span>`).join("")||"—"}</div></div>`:`<div class="card"><p class="note">No hay sorteos guardados en un día ${D}.</p></div>`}`}
+$("#view").addEventListener("change",e=>{if(e.target.id==="rojD"){ROJ.d=+e.target.value;render()}});
 function load(){
  let r=[];try{r=JSON.parse(localStorage.getItem("p3rows")||"[]")}catch(e){}
  if(r.length&&!ROWS.length){ROWS=r;}
@@ -951,13 +1011,15 @@ function chi(counts){const n=counts.reduce((a,b)=>a+b,0),e=n/counts.length;retur
 function render(){
  const grid=$("#catGrid");
  let hydOk=null;try{hydOk=hydStatus()}catch(e){}
- if(grid)grid.innerHTML=TABS.map(([k,v])=>`<button type="button" class="catTile${k===tab?" on":""}${k==="p4"?" sec":""}${k==="hyd"&&hydOk===true?" hydok":""}" data-tab="${k}" role="tab" aria-selected="${k===tab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg><span>${v}</span></button>`).join("");
+ let accOk=new Set();try{accOk=accTabsNow()}catch(e){}
+ if(grid)grid.innerHTML=TABS.map(([k,v])=>`<button type="button" class="catTile${k===tab?" on":""}${k==="p4"?" sec":""}${(k==="hyd"&&hydOk===true)||accOk.has(k)?" hydok":""}" data-tab="${k}" role="tab" aria-selected="${k===tab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg><span>${v}</span></button>`).join("");
  const v=$("#view"),R=filtered();
  updAcc(R);
  $("#status").textContent=tab==="p4"?(ROWS4.length?`Pick 4 · ${ROWS4.length} sorteos guardados · analizando ${filtered4().length}`:"Pick 4 · sin datos todavía"):(ROWS.length?`${ROWS.length} sorteos guardados · analizando ${R.length}`:"Sin datos todavía");
  showLatest();
  if(tab==="p4"){v.innerHTML=p4View();return}
- if(NTABS.includes(tab)){v.innerHTML=kid(tab)+nxView(tab);return}
+ if(tab==="roj"){v.innerHTML=rojView();return}
+ if(NTABS.includes(tab)){v.innerHTML=tesDayCard(tab)+kid(tab)+nxView(tab);return}
  if(tab==="imp"){v.innerHTML=explain("imp",R)+impView();wireImp();return}
  if(!R.length){v.innerHTML=`<div class="card">No hay datos para analizar. Ve a la pestaña <b>Datos</b> para importar resultados.</div>`;return}
  if(tab==="evi"){v.innerHTML=eviView(R);return}
@@ -2828,6 +2890,119 @@ function applyAppLanguage(language){
 applyAppLanguage(localStorage.getItem("sc-language")||"es");
 $("#menuOpen").addEventListener("click",openMenu);$("#menuClose").addEventListener("click",closeMenu);menuShade.addEventListener("click",closeMenu);$("#modalClose").addEventListener("click",closeModal);menuModal.addEventListener("click",e=>{if(e.target===menuModal)closeModal()});
 menuPanel.addEventListener("click",async e=>{const b=e.target.closest("[data-menu]");if(!b)return;const action=b.dataset.menu;closeMenu();if(action==="share"){const url=location.href;try{if(navigator.share)await navigator.share({title:"Sofist Corax Estadistics",text:"Consulta Sofist Corax Estadistics",url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);alert("Enlace copiado para compartir.")}else alert("Enlace de la aplicación: "+url)}catch(err){if(err.name!=="AbortError")alert("No se pudo compartir desde este dispositivo.")}return}showMenuModal(action)});
+
+/* ===== Canales: pega aquí tus enlaces (si uno queda vacío, su opción del menú se oculta) ===== */
+const SOCIAL={wa:"https://whatsapp.com/channel/0029VbDoq1v7DAX0eFtLwI3v",tg:"https://t.me/SofistCoraxEstadistics"}; // ej: wa:"https://whatsapp.com/channel/XXXXXXXX", tg:"https://t.me/tu_canal"
+["wa","tg"].forEach(k=>{const b=document.querySelector(`[data-menu="${k}"]`);if(b&&!/^https:\/\//.test(SOCIAL[k]))b.hidden=true});
+menuPanel.addEventListener("click",e=>{const b=e.target.closest('[data-menu="wa"],[data-menu="tg"]');if(b&&SOCIAL[b.dataset.menu])window.open(SOCIAL[b.dataset.menu],"_blank","noopener")});
+/* ===== APUESTAS ===== */
+const BK_LAY={"4x5":[5,5,5,5],"2x10":[10,10],"1x20":[20],"10x2":Array(10).fill(2),"6s":[6,6,6,2]};
+const BK_LN={"4x5":"4 filas de 5","2x10":"2 filas de 10","1x20":"1 fila de 20","10x2":"10 filas de 2","6s":"3 filas de 6 + 1 de 2"};
+const BK_PAY={f:75,c:25,p:1000};
+const BK_RK=[[0,"Novato"],[20,"Bronce"],[60,"Plata"],[150,"Oro"],[300,"Diamante"]];
+let BK={slots:{},seen:{}},BKV={tab:"bet",slot:null,who:""},BKKEY="sc-bets-v1:local";
+const bkP=$("#betPage");
+const bkNum=s=>/^\d{1,2}$/.test(String(s).trim())?String(s).trim().padStart(2,"0"):null;
+const bkM=v=>{v=parseFloat(v);return v>0?v:0};
+const bkD=v=>"$"+(Math.round(v*100)/100).toLocaleString("es");
+const bkO=k=>k.slice(0,10)+(k[10]==="M"?"0":"1");
+const bkCmp=(a,b)=>bkO(a)<bkO(b)?-1:1;
+const bkSave=()=>{try{localStorage.setItem(BKKEY,JSON.stringify(BK))}catch(e){}};
+const bkHas=s=>s.c.some(c=>bkNum(c.n)!==null);
+const bkLast=()=>{const l=sorted().filter(ok3).pop();return l?l.k:null};
+const bkNext=()=>{const l=bkLast();return !l?todayStr()+"M":l[10]==="M"?l.slice(0,10)+"E":addDays(l.slice(0,10),1)+"M"};
+const bkLocked=k=>{const l=bkLast();return !!l&&bkO(k)<=bkO(l)};
+const bkPlay=s=>!!s.sv&&bkHas(s);
+const bkRO=k=>bkLocked(k)||!!(BK.slots[k]&&BK.slots[k].sv);
+function bkWin(k){const p3=ROWS.find(x=>x.k===k&&ok3(x));if(!p3)return null;const p4=ROWS4.find(x=>x.k===k&&ok4(x));return{p3:p3.n,p4:p4?p4.n:"",f:p3.n.slice(1),c:p4?[p4.n.slice(0,2),p4.n.slice(2)]:[]}}
+function bkGet(k,mk){let s=BK.slots[k];if(s)return s;s={lay:"4x5",sv:false,k:Array(20).fill(""),c:Array.from({length:20},()=>({n:"",f:"",c:""}))};
+ const p=Object.keys(BK.slots).sort(bkCmp).pop();if(p)s.lay=BK.slots[p].lay;if(mk)BK.slots[k]=s;return s}
+function bkRows(s){const o=[];let a=0;(BK_LAY[s.lay]||BK_LAY["4x5"]).forEach((n,r)=>{o.push({r,sz:n,idx:Array.from({length:n},(_,j)=>a+j)});a+=n});return o}
+function bkGrade(s,w){
+ const g={bet:{f:0,c:0,p:0},win:{f:0,c:0,p:0},pts:0,bingos:0,cells:{}};
+ bkRows(s).forEach(r=>{const ns=new Set(),M=bkM(s.k[r.r]);
+  r.idx.forEach(i=>{const c=s.c[i],n=bkNum(c.n);if(n===null)return;ns.add(n);const f=bkM(c.f),q=bkM(c.c);g.bet.f+=f;g.bet.c+=q;
+   if(w){const h3=n===w.f,h4=w.c.includes(n);g.cells[i]={h3,h4};if(h3)g.win.f+=f*BK_PAY.f;if(h4)g.win.c+=q*BK_PAY.c}});
+  const m=ns.size;g.bet.p+=m*(m-1)/2*M;
+  if(w){const hit=[...ns].filter(n=>n===w.f||w.c.includes(n)),k=hit.length,h3=ns.has(w.f);
+   g.win.p+=k*(k-1)/2*M*BK_PAY.p;
+   const pt=k>=3?30:k===2?(h3?10:4):k===1?(h3?5:2):0;g.pts+=pt;if(pt)g.bingos++;
+   if(k>=2)r.idx.forEach(i=>{const x=g.cells[i];if(x&&(x.h3||x.h4))x.dia=true})}});
+ return g}
+function bkList(){const a=Object.keys(BK.slots).filter(k=>bkPlay(BK.slots[k])),n=bkNext();if(!a.includes(n))a.push(n);return a.sort(bkCmp)}
+function bkDef(){const g=Object.keys(BK.slots).filter(k=>bkLocked(k)&&bkWin(k)&&bkPlay(BK.slots[k])&&!BK.seen[k]).sort(bkCmp).pop();return g||bkNext()}
+function bkAll(){const o=[];Object.keys(BK.slots).forEach(k=>{const s=BK.slots[k],w=bkWin(k);if(!w||!bkPlay(s))return;o.push({k,s,w,g:bkGrade(s,w)})});return o.sort((a,b)=>-bkCmp(a.k,b.k))}
+const bkHits=x=>Object.keys(x.g.cells).filter(i=>x.g.cells[i].h3||x.g.cells[i].h4).map(i=>{const c=x.g.cells[i];return(c.dia?"💎":c.h3?"👑":"P4·")+bkNum(x.s.c[i].n)}).join(" ")||"—";
+function bkOpen(){const w=($("#scUserLabel")?.textContent||"").split(" · ")[0].trim();BKKEY="sc-bets-v1:"+(w||"local");BK={slots:{},seen:{}};
+ try{const r=JSON.parse(localStorage.getItem(BKKEY)||"null");if(r&&r.slots)BK=r}catch(e){}if(!BK.seen)BK.seen={};Object.keys(BK.slots).forEach(k=>{const s=BK.slots[k];if(s.sv===undefined)s.sv=bkHas(s)&&bkLocked(k)});
+ BKV={tab:"bet",slot:bkDef(),who:w};bkP.hidden=false;bkP.scrollTop=0;bkDraw()}
+function bkDraw(){const T=[["bet","🎯 Mis apuestas"],["rank","🏆 Ranking de Bingo"],["money","💰 Dinero"]];
+ bkP.innerHTML=`<div class="bkIn"><div class="bkTop"><button id="bkClose" type="button">← Volver</button><h2>Apuestas</h2><span class="bkWho">${esc(BKV.who||"")}</span></div><div class="bkTabs">${T.map(([k,v])=>`<button type="button" data-bt="${k}" class="${k===BKV.tab?"on":""}">${v}</button>`).join("")}</div>${BKV.tab==="bet"?bkBet():BKV.tab==="rank"?bkRank():bkMoneyV()}</div>`;
+ if(BKV.tab==="bet")bkSum()}
+function bkBet(){const k=BKV.slot,s=bkGet(k),w=bkWin(k),lock=bkLocked(k),sv=!!s.sv,ro=lock||sv,g=bkGrade(s,sv?w:null),R=bkRows(s),L=bkList(),i=L.indexOf(k);
+ if(lock&&w&&bkPlay(s)&&!BK.seen[k]){BK.seen[k]=1;bkSave()}
+ const dt=k.slice(0,10).split("-").map(Number),dl=new Date(dt[0],dt[1]-1,dt[2]).toLocaleDateString("es",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+ const st=lock?`<span class="bkSt l">🔒 Cerrada${w?"":" · sin resultado"}</span>`:sv?`<span class="bkSt o">✓ Guardada · toca Editar para cambiarla</span>`:`<span class="bkSt o">● Abierta · sin guardar</span>`;
+ const tb=g.bet.f+g.bet.c+g.bet.p,tw=g.win.f+g.win.c+g.win.p;
+ const res=w?`<div class="card"><b>Resultado</b><div class="note">Pick 3: <b>${w.p3}</b> → Fijo <b>${w.f}</b> · Pick 4: <b>${w.p4||"pendiente"}</b>${w.p4?` → Corridos <b>${w.c[0]}</b> y <b>${w.c[1]}</b>`:""}</div>${bkPlay(s)?`<div>Ganaste <b class="bkPos">${bkD(tw)}</b> de ${bkD(tb)} jugados · <b>${g.pts}</b> pts</div>`:bkHas(s)?`<div class="note">⚠ No guardaste esta jugada antes del resultado, por eso no cuenta.</div>`:`<div class="note">No jugaste este sorteo.</div>`}</div>`:"";
+ const cell=j=>{const c=s.c[j],x=g.cells[j]||{},cl=x.dia?"dia":x.h3?"win":x.h4?"p4":"",mk=x.dia?"💎":x.h3?"👑":x.h4?"<small>P4</small>":"",d=ro?" disabled":"";
+  return `<div class="bkCell ${cl}"><span class="bkMark">${mk}</span><input class="bkN" data-i="${j}" inputmode="numeric" maxlength="2" placeholder="00" value="${esc(c.n)}"${d}><label>Fijo<input class="bkF" data-i="${j}" inputmode="decimal" placeholder="$" value="${esc(c.f)}"${d}></label><label>Corrido<input class="bkK" data-i="${j}" inputmode="decimal" placeholder="$" value="${esc(c.c)}"${d}></label></div>`};
+ const rows=R.map(r=>`<div class="bkRow"><div class="bkRowH"><b>Fila ${r.r+1}</b><span>🔒 Candado $<input class="bkC" data-r="${r.r}" inputmode="decimal" placeholder="0" value="${esc(s.k[r.r])}"${ro?" disabled":""}> por pareja</span><small data-h="${r.r}"></small></div><div class="bkCells" style="--n:${Math.min(r.sz,5)}">${r.idx.map(cell).join("")}</div></div>`).join("");
+ const ctl=lock?`<button class="p" data-ba="next" type="button">Apostar a la próxima ›</button>`:sv?`<button class="p" data-ba="edit" type="button">✎ Editar</button>`:`<select id="bkLay">${Object.keys(BK_LAY).map(z=>`<option value="${z}"${z===s.lay?" selected":""}>${BK_LN[z]}</option>`).join("")}</select><button data-ba="rep" type="button">↺ Repetir última jugada</button><button data-ba="clr" type="button">Limpiar</button><button class="p" data-ba="save" type="button">💾 Guardar jugada</button>`;
+ return `<div class="bkNav"><button data-bn="-1" type="button"${i<=0?" disabled":""}>‹</button><b>${DS(k[10])} · ${dl}</b><button data-bn="1" type="button"${i>=L.length-1?" disabled":""}>›</button></div><div style="text-align:center">${st}</div>${res}<div class="row">${ctl}</div>${rows}<div class="card" id="bkSum"></div><div class="note">👑 salió en el Pick 3 (verde) · 💎 dos o más números de la misma fila (azul) · P4 salió en el Pick 4 (ámbar). Toca Guardar jugada para registrarla (solo cuentan las jugadas guardadas); con Editar puedes cambiarla hasta que se actualicen los resultados del sorteo.</div>`}
+function bkSum(){const k=BKV.slot,s=bkGet(k),g=bkGrade(s,null),el=$("#bkSum");if(!el)return;
+ el.innerHTML=`<b>Total jugado: ${bkD(g.bet.f+g.bet.c+g.bet.p)}</b><div class="note">Fijo ${bkD(g.bet.f)} · Corrido ${bkD(g.bet.c)} · Candado ${bkD(g.bet.p)}</div>`;
+ bkRows(s).forEach(r=>{const h=bkP.querySelector(`[data-h="${r.r}"]`);if(!h)return;
+  const m=new Set(r.idx.map(i=>bkNum(s.c[i].n)).filter(x=>x!==null)).size,pr=m*(m-1)/2,M=bkM(s.k[r.r]);
+  h.textContent=M&&pr?`${m} números · ${pr} parejas · cuesta ${bkD(pr*M)} · cada pareja que salga paga ${bkD(M*BK_PAY.p)}`:`${m} números · ${pr} parejas · $1 por pareja paga ${bkD(BK_PAY.p)}`})}
+function bkRank(){const A=bkAll(),M={};A.forEach(x=>{const m=x.k.slice(0,7),z=M[m]=M[m]||{j:0,b:0,p:0};z.j++;z.b+=x.g.bingos;z.p+=x.g.pts});
+ const rk=p=>BK_RK.filter(r=>p>=r[0]).pop()[1],cz=M[todayStr().slice(0,7)]||{j:0,b:0,p:0},nx=BK_RK.find(r=>r[0]>cz.p);
+ const mt=Object.keys(M).sort().reverse().map(m=>`<tr><td>${m}</td><td>${M[m].j}</td><td>${M[m].b}</td><td><b>${M[m].p}</b></td><td>${rk(M[m].p)}</td></tr>`).join("");
+ const byD={};A.forEach(x=>{(byD[x.k.slice(0,10)]=byD[x.k.slice(0,10)]||[]).push(x)});
+ const hs=Object.keys(byD).sort().reverse().map(d=>`<div class="card"><b>${d}</b>${byD[d].map(x=>`<div class="bkH"><span>${DS(x.k[10])} · P3 ${x.w.p3} · P4 ${x.w.p4||"—"}</span><span>${bkHits(x)}</span><b>${x.g.pts?x.g.pts+" pts":"sin bingo"}</b></div>`).join("")}</div>`).join("");
+ return `<div class="card"><h2>🏆 ${esc(BKV.who||"Mi ranking")}</h2><div class="kpi"><div><b>${cz.p}</b>puntos del mes</div><div><b>${cz.b}</b>bingos</div><div><b>${rk(cz.p)}</b>rango</div></div><div class="note">${nx?`Faltan ${nx[0]-cz.p} puntos para ${nx[1]}.`:"Rango máximo alcanzado."} La puntuación es mensual.</div></div>
+<div class="card"><h2>Puntos por bingo</h2><table><tr><td>Pick 3 (fijo)</td><td><b>5</b></td></tr><tr><td>Pick 3 + 1 del Pick 4 (misma fila)</td><td><b>10</b></td></tr><tr><td>Pick 3 + los 2 del Pick 4 (misma fila)</td><td><b>30</b></td></tr><tr><td>1 solo número del Pick 4</td><td><b>2</b></td></tr></table></div>
+<div class="card"><h2>Mis meses</h2>${mt?`<div class="sc"><table><tr><th>Mes</th><th>Jugadas</th><th>Bingos</th><th>Pts</th><th>Rango</th></tr>${mt}</table></div>`:`<p class="note">Aún no hay jugadas con resultado.</p>`}</div>
+<h2>Historial de jugadas por fecha</h2>${hs||`<div class="card note">Cuando salgan los resultados de tus apuestas aparecerán aquí.</div>`}`}
+function bkMoneyV(){const A=bkAll(),T={f:[0,0],c:[0,0],p:[0,0]},nm={f:"Fijo (×75)",c:"Corrido (×25)",p:"Candado / parlé (×1000)"};
+ A.forEach(x=>["f","c","p"].forEach(t=>{T[t][0]+=x.g.bet[t];T[t][1]+=x.g.win[t]}));
+ const tb=T.f[0]+T.c[0]+T.p[0],tw=T.f[1]+T.c[1]+T.p[1],nt=tw-tb,ns=bkGet(bkNext()),pg=bkGrade(ns,null),pd=ns.sv?pg.bet.f+pg.bet.c+pg.bet.p:0;
+ const cl=v=>v>=0?"bkPos":"bkNeg",sg=v=>(v>=0?"+":"−")+bkD(Math.abs(v));
+ return `<div class="card"><h2>💰 Balance</h2><div class="kpi"><div><b>${bkD(tb)}</b>apostado</div><div><b class="bkPos">${bkD(tw)}</b>ganado</div><div><b class="${cl(nt)}">${sg(nt)}</b>${nt>=0?"ganancia":"pérdida"}</div></div><div class="note">Pendiente por jugar: ${bkD(pd)}. Es un registro personal: la app agenda lo que apuestas, no procesa pagos.</div></div>
+<div class="card"><h2>Por juego</h2><div class="sc"><table><tr><th></th><th>Apostado</th><th>Ganado</th><th>Neto</th></tr>${["f","c","p"].map(t=>`<tr><td>${nm[t]}</td><td>${bkD(T[t][0])}</td><td>${bkD(T[t][1])}</td><td class="${cl(T[t][1]-T[t][0])}">${sg(T[t][1]-T[t][0])}</td></tr>`).join("")}</table></div></div>
+<div class="card"><h2>Por sorteo</h2>${A.length?`<div class="sc"><table><tr><th>Fecha</th><th>Apostado</th><th>Ganado</th><th>Neto</th></tr>${A.map(x=>{const b=x.g.bet.f+x.g.bet.c+x.g.bet.p,v=x.g.win.f+x.g.win.c+x.g.win.p;return `<tr><td>${x.k.slice(5,10)} ${x.k[10]==="M"?"☀️":"🌙"}</td><td>${bkD(b)}</td><td>${bkD(v)}</td><td class="${cl(v-b)}">${sg(v-b)}</td></tr>`}).join("")}</table></div>`:`<p class="note">Aún no hay sorteos con resultado.</p>`}</div>
+<div class="card"><h2>Premios y candados</h2><p class="note">Fijo: $1 paga $75 · Corrido: $1 paga $25 · Parlé: cada pareja paga $1000 por cada $1 apostado. Un candado de N números tiene N(N−1)/2 parejas:</p><div class="sc"><table>${[2,6,10,20].map(n=>`<tr><td>${n} números</td><td>${n*(n-1)/2} parejas</td><td>${bkD(n*(n-1)/2)} por cada $1000</td></tr>`).join("")}</table></div></div>`}
+bkP.addEventListener("click",e=>{const t=e.target.closest("[data-bt],[data-bn],[data-ba],#bkClose");if(!t)return;
+ if(t.id==="bkClose"){bkP.hidden=true;return}
+ if(t.dataset.bt){BKV.tab=t.dataset.bt;bkDraw();bkP.scrollTop=0;return}
+ const k=BKV.slot;
+ if(t.dataset.bn){const L=bkList(),n=L[L.indexOf(k)+ +t.dataset.bn];if(n){BKV.slot=n;bkDraw()}return}
+ const a=t.dataset.ba;
+ if(a==="next"){BKV.slot=bkNext();bkDraw();bkP.scrollTop=0}
+ else if(bkLocked(k))return;
+ else if(a==="save"){const s=bkGet(k,1);if(!bkHas(s)){alert("Escribe al menos un número para guardar la jugada.");return}s.sv=true;bkSave();bkDraw()}
+ else if(a==="edit"){bkGet(k,1).sv=false;bkSave();bkDraw()}
+ else if(BK.slots[k]&&BK.slots[k].sv)return;
+ else if(a==="clr"){if(confirm("¿Limpiar todas las casillas de este sorteo?")){delete BK.slots[k];bkSave();bkDraw()}}
+ else if(a==="rep"){const p=Object.keys(BK.slots).filter(x=>x!==k&&bkHas(BK.slots[x])).sort(bkCmp).pop();
+  if(!p){alert("Todavía no tienes una jugada anterior.");return}
+  const o=BK.slots[p],s=bkGet(k,1);s.lay=o.lay;s.k=o.k.slice();s.c=o.c.map(c=>({...c}));bkSave();bkDraw()}
+});
+bkP.addEventListener("input",e=>{const t=e.target,k=BKV.slot;if(!t.matches(".bkN,.bkF,.bkK,.bkC")||bkRO(k))return;
+ const s=bkGet(k,1);
+ if(t.classList.contains("bkC")){t.value=t.value.replace(/[^\d.]/g,"");s.k[+t.dataset.r]=t.value}
+ else{const c=s.c[+t.dataset.i];
+  if(t.classList.contains("bkN")){t.value=t.value.replace(/\D/g,"").slice(0,2);c.n=t.value}
+  else{t.value=t.value.replace(/[^\d.]/g,"");if(t.classList.contains("bkF"))c.f=t.value;else c.c=t.value}}
+ bkSave();bkSum()});
+bkP.addEventListener("change",e=>{const t=e.target,k=BKV.slot;if(bkRO(k))return;
+ if(t.id==="bkLay"){bkGet(k,1).lay=t.value;bkSave();bkDraw();return}
+ if(t.classList.contains("bkN")){const n=bkNum(t.value);if(n!==null){t.value=n;bkGet(k,1).c[+t.dataset.i].n=n;bkSave();bkSum()}}});
+menuPanel.addEventListener("click",e=>{if(e.target.closest('[data-menu="bets"]'))bkOpen()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!bkP.hidden&&menuModal.hidden)bkP.hidden=true});
+/* Al llegar resultados nuevos, la página de apuestas se refresca sola (cierra la jugada y muestra 👑/💎). */
+const _bkRender=render;
+render=function(){_bkRender.apply(this,arguments);if(!bkP.hidden&&!document.activeElement?.closest?.("#betPage input,#betPage select"))bkDraw()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();closeModal()}});
 function setQuickDraw(which){const f=document.getElementById("fDraw");if(!f)return;f.value=which;f.dispatchEvent(new Event("change",{bubbles:true}));document.getElementById("quickMidday")?.classList.toggle("active",which==="M");document.getElementById("quickEvening")?.classList.toggle("active",which==="E");}
 document.getElementById("quickMidday")?.addEventListener("click",()=>setQuickDraw("M"));
