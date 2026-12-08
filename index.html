@@ -378,6 +378,14 @@ body.sc-boot>header,body.sc-boot>main,body.sc-boot>aside{visibility:hidden}
 .catTile.hydok.hydok.hydok{border-color:#22c55e!important;box-shadow:0 0 16px rgba(34,197,94,.55)!important}
 .catTile.hydok.hydok.hydok svg{stroke:#4ade80!important}
 .catTile.hydok.hydok.hydok.on{background:linear-gradient(135deg,#052e16,#166534)!important;color:#fff!important}
+/* Categorías exclusivas VIP */
+.catTile{position:relative}
+.catTile.locked{opacity:.72}
+.catTile.locked::after{content:"🔒";position:absolute;top:6px;right:7px;font-size:12px;line-height:1;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+.vipLock{text-align:center;border:1px solid #d4a017!important;background:linear-gradient(145deg,#1d1608,#0e0b04)!important}
+.vipLock h2{color:#f6d56a}
+.vipLock .lockIco{font-size:42px;line-height:1;margin:6px 0 10px}
+.vipLock button.p{margin-top:6px}
 .pill.hydLast{border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.45)}
 .hydStrip{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:8px}
 .hydBox{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle}.hydBox.g{background:#22c55e}.hydBox.r{background:#ef4444}
@@ -943,6 +951,12 @@ const ICONS={
  roj:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
  tbl:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'
 };
+/* Categorías exclusivas: solo VIP verificado en Firebase o el correo del administrador (lo decide el módulo Firebase) */
+const PREMIUM_TABS=["inf","hyd","tes","tci","pp"];
+window.__scPremium=false;
+const isLocked=k=>PREMIUM_TABS.includes(k)&&window.__scPremium!==true;
+function lockedView(k){const n=(TABS.find(t=>t[0]===k)||[])[1]||"Esta categoría";
+ return `<div class="card vipLock"><div class="lockIco" aria-hidden="true">🔒</div><h2>${n} · Exclusivo VIP</h2><p class="note">Esta categoría está disponible solo para usuarios <b>VIP verificados</b> y para el administrador. Si ya pagaste, cierra sesión y vuelve a entrar para que se actualice tu acceso.</p><button class="p" type="button" data-vipopen="1">👑 Ver Plan VIP Premium</button></div>`}
 const TABS=[["res","Resumen"],["par","00–99"],["dig","Decena/Terminal"],["seq","Secuencias"],["dia","Días"],["gra","Gráfica"],["pro","Pronóstico"],["sum","Patrones"],["atr","Atrasados"],["evi","Descartar"],["roj","Números rojos"],["sem","Semáforo"],["rac","Rachas"],["ind","Independencia"],["int","Intervalos"],["des","Lista de descartes"],["que","Los que quedan"],["rng","Intervalos A–D"],["tbl","10 Tablas"],["pun","Puntuación"],["hyd","Hydrock Protocol"],["tes","Tesla Secuence"],["pp","ParPar"],["tci","Tesla Calendar"],["pk4","Pick 4 → Pick 3"],["mc","Monte Carlo"],["est","Estabilidad"],["pal","Palomitas"],["cal","Calidad"],["imp","Datos"],["inf","Informe"],["p4","Pick 4"]];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
@@ -1015,11 +1029,12 @@ function render(){
  const grid=$("#catGrid");
  let hydOk=null;try{hydOk=hydStatus()}catch(e){}
  let accOk=new Set();try{accOk=accTabsNow()}catch(e){}
- if(grid)grid.innerHTML=TABS.map(([k,v])=>`<button type="button" class="catTile${k===tab?" on":""}${k==="p4"?" sec":""}${(k==="hyd"&&hydOk===true)||accOk.has(k)?" hydok":""}" data-tab="${k}" role="tab" aria-selected="${k===tab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg><span>${v}</span></button>`).join("");
+ if(grid)grid.innerHTML=TABS.map(([k,v])=>`<button type="button" class="catTile${k===tab?" on":""}${k==="p4"?" sec":""}${!isLocked(k)&&((k==="hyd"&&hydOk===true)||accOk.has(k))?" hydok":""}${isLocked(k)?" locked":""}" data-tab="${k}" role="tab" aria-selected="${k===tab}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg><span>${v}</span></button>`).join("");
  const v=$("#view"),R=filtered();
  updAcc(R);
  $("#status").textContent=tab==="p4"?(ROWS4.length?`Pick 4 · ${ROWS4.length} sorteos guardados · analizando ${filtered4().length}`:"Pick 4 · sin datos todavía"):(ROWS.length?`${ROWS.length} sorteos guardados · analizando ${R.length}`:"Sin datos todavía");
  showLatest();
+ if(isLocked(tab)){v.innerHTML=lockedView(tab);return}
  if(tab==="p4"){v.innerHTML=p4View();return}
  if(tab==="roj"){v.innerHTML=rojView();return}
  if(NTABS.includes(tab)){v.innerHTML=tesDayCard(tab)+kid(tab)+nxView(tab);return}
@@ -2561,11 +2576,95 @@ function infCard(){
  const l=(ok,n,x)=>`<br>${ok?"✅":"✖️"} ${n}: <b>${x}</b>`;
  return `<div class="card" style="border-color:${a.ok?"#22c55e":"var(--bd)"}"><h2>${a.ok?"🟢 El informe funcionó":"⚪ El informe no acertó"}</h2><p class="note">Último resultado: <b>${pad(a.v)}</b> (${a.d}, ${a.t==="M"?"Midday":"Evening"}), comparado con el informe armado antes de ese sorteo.${l(a.num,"Número",pad(a.v))}${l(a.dec,"Decena",Math.floor(a.v/10))}${l(a.ter,"Terminal",a.v%10)}</p><p class="note">Basta un acierto para ponerse en verde, así que parte de las veces ocurrirá solo por azar.</p></div>`;
 }
+/* ===== Informe multiperíodo y pronóstico para compartir ===== */
+const MP_PER=[[30,"30 días"],[100,"100 días"],[180,"180 días"],[365,"365 días"],[730,"2 años"],[0,"Todo el historial"]];
+function mpCalc(){
+ const all=allDraw();if(all.length<20)return null;
+ const last=all[all.length-1],first=all[0].d,span=Math.round(dnum(last.d)-dnum(first))+1;
+ const rank=a=>[...a.keys()].filter(i=>a[i]>0).sort((x,y)=>a[y]-a[x]||x-y);
+ const per=MP_PER.map(([days,name])=>{
+  const R=days?all.filter(x=>x.d>=addDays(last.d,1-days)):all,num=Array(100).fill(0),dec=Array(10).fill(0),ter=Array(10).fill(0),seen=Array(100).fill(-1);
+  R.forEach((x,i)=>{const v=pn(x);num[v]++;dec[Math.floor(v/10)]++;ter[v%10]++;seen[v]=i});
+  /* empates en números: primero el que salió más recientemente */
+  const rn=rank(num).sort((x,y)=>num[y]-num[x]||seen[y]-seen[x]);
+  return{name,days,n:R.length,short:days>span,num,dec,ter,topN:rn.slice(0,10),topD:rank(dec).slice(0,3),topT:rank(ter).slice(0,3)};
+ });
+ /* dos períodos con exactamente los mismos sorteos cuentan una sola vez */
+ const uni=per.filter((p,i)=>per.findIndex(q=>q.n===p.n)===i);
+ const cross=(K,top,arr)=>[...Array(K).keys()].map(v=>{
+   const hit=uni.filter(p=>p[top].includes(v));
+   return{v,m:hit.length,s:uni.reduce((a,p)=>a+p[arr][v]/p.n*K,0)/uni.length,en:hit.map(p=>p.name)};
+  }).filter(o=>o.m>0).sort((a,b)=>b.m-a.m||b.s-a.s||a.v-b.v);
+ return{all,last,span,per,K:uni.length,nums:cross(100,"topN","num"),decs:cross(10,"topD","dec"),ters:cross(10,"topT","ter")};
+}
+function mpTags(v){
+ const r=[TYP[typOf(v)],TYS[typOf(v)].split("").join("-")];
+ if(TESN.includes(v))r.push("Tesla");
+ r.push("T"+tbOf(v),"Intervalo "+IVS[ivOf(v)][0]);
+ if(Math.floor(v/10)===v%10)r.push("Doble");
+ return r;
+}
+function mpNext(L){
+ let f=$("#fDraw").value;
+ /* si solo hay datos de un horario, el próximo sorteo es de ese horario */
+ if(f==="A"&&!allDraw().some(x=>x.t!==L.t))f=L.t;
+ const t=f==="A"?(L.t==="M"?"E":"M"):f,d=f==="A"&&L.t==="M"?L.d:addDays(L.d,1);
+ return{d,t};
+}
+const mpDate=d=>d.split("-").reverse().join("/");
+const mpEmo=v=>[...pad(v)].map(c=>c+"️⃣").join("");
+function mpForecast(M){
+ const nx=mpNext(M.last),now=new Date(),hm=now.toLocaleTimeString("es",{hour:"numeric",minute:"2-digit",hour12:true});
+ const top=M.nums.slice(0,5),watch=M.nums.slice(5,11),medal=["🏆🔥","🥇🔥","🥈🔥","🥉","⭐"];
+ const dg=(l,n)=>l.slice(0,n).map(o=>`${o.v}️⃣ (${o.m}/${M.K})`).join("   ");
+ const line=(o,ic)=>`${ic} ${mpEmo(o.v)}  →  ${mpTags(o.v).join(" · ")}  (${o.m}/${M.K} períodos)`;
+ const E=["🔮 SOFIST CORAX ESTADISTICS 🔮","🎰 Lotería de Florida · Pick 3 (últimas 2 cifras)",
+  `📅 Fecha del sorteo: ${DN[dowOf(nx.d)]} ${mpDate(nx.d)}`,
+  `🕐 Hora: ${nx.t==="M"?"1:30 PM · Midday":"9:45 PM · Evening"}`,
+  `📝 Generado: ${mpDate(todayStr())} ${hm} · datos hasta ${mpDate(M.last.d)} ${DS(M.last.t)}`,"",
+  "🔥🏆 NÚMEROS MÁS FUERTES 🏆🔥",...top.map((o,i)=>line(o,medal[i])),"",
+  `🎯 DECENAS FUERTES: ${dg(M.decs,3)}`,`🎯 TERMINALES FUERTES: ${dg(M.ters,3)}`];
+ if(watch.length)E.push("","👀 NÚMEROS A TENER EN CUENTA",...watch.map(o=>line(o,"🔸")));
+ E.push("","⚠️ Basado en resultados pasados. No garantiza premios: cada sorteo es independiente.");
+ return E.join("\n");
+}
+let mpOut=null;
+const mpKey=M=>hashRows(M.all)+"_"+$("#fDraw").value;
+function mpCard(){
+ const M=mpCalc();
+ if(!M)return `<div class="card">Se necesitan al menos 20 sorteos para analizar los períodos.</div>`;
+ const f=$("#fDraw").value,fl=f==="A"?"Midday + Evening":DS(f);
+ const chips=(l,fmt,n)=>l.slice(0,n).map(o=>`<span class="chip chipn${o.m===M.K&&M.K>1?" on":""}" title="${o.en.join(", ")}"><b>${fmt(o.v)}</b> ${o.m}/${M.K}${o.m===M.K&&M.K>1?" 🔥":""}</span>`).join("");
+ const strongN=M.nums.filter(o=>o.m>1),strong=strongN.length?strongN:M.nums;
+ /* se resalta en la tabla lo que se repite en 2 o más períodos */
+ const rep=l=>new Set(l.filter(o=>o.m>1).map(o=>o.v)),sN=rep(M.nums),sD=rep(M.decs),sT=rep(M.ters);
+ const cell=(l,set,arr,fmt)=>l.map(v=>`<span style="white-space:nowrap;display:inline-block;margin-right:6px">${set.has(v)?`<b style="color:var(--ac2)">${fmt(v)}</b>`:fmt(v)}<span class="note"> ×${arr[v]}</span></span>`).join(" ");
+ const rows=M.per.map(p=>`<tr><th style="text-align:left">${p.name}<br><span class="note">${p.n} sorteos${p.short?" *":""}</span></th><td style="text-align:left">${cell(p.topN,sN,p.num,pad)}</td><td style="text-align:left">${cell(p.topD,sD,p.dec,String).replace(/inline-block/g,"block")}</td><td style="text-align:left">${cell(p.topT,sT,p.ter,String).replace(/inline-block/g,"block")}</td></tr>`).join("");
+ const has=mpOut&&mpOut.key===mpKey(M);
+ return `<div class="card"><h2>🏆 Lo que se repite en varios períodos · ${fl}</h2>
+ <p class="note">El número después de cada uno indica en cuántos períodos está entre los más repetidos (10 primeros números; 3 primeras decenas y terminales). 🔥 = en todos.</p>
+ <p class="note">Números</p><div class="chips">${chips(strong,pad,12)}</div>
+ <p class="note">Decenas</p><div class="chips">${chips(M.decs,String,5)}</div>
+ <p class="note">Terminales</p><div class="chips">${chips(M.ters,String,5)}</div></div>
+ <div class="card"><h2>📊 Todos los períodos a la vez</h2><div class="sc"><table style="font-size:12px"><tr><th style="text-align:left">Período</th><th style="text-align:left">Números</th><th style="text-align:left">Decenas</th><th style="text-align:left">Terminales</th></tr>${rows}</table></div>
+ <p class="note">Los períodos son días hasta el último sorteo cargado (${mpDate(M.last.d)}). Resaltado = se repite en 2 o más períodos. Usa el filtro “Sorteo” de arriba; el filtro de rango no se aplica aquí.${M.per.some(p=>p.short)?` * Solo hay ${M.span} días cargados, así que ese período usa todo lo disponible; los períodos idénticos se cuentan una sola vez (${M.K} distintos).`:""}</p>
+ <p class="note warn">Los períodos largos incluyen a los cortos, por eso es normal que coincidan. Una coincidencia no sube la probabilidad: cada número tiene 1% en cada sorteo.</p></div>
+ <div class="card"><h2>🔮 Pronóstico para compartir</h2><div class="row"><button class="p" id="mpGen" type="button">🔮 Generar pronóstico</button>${has?`<button id="mpCp" type="button">📋 Copiar pronóstico</button>`:""}</div>
+ <p class="note" id="mpMsg" role="status" aria-live="polite">${has?"Pronóstico listo. Cópialo y pégalo donde quieras.":""}</p>
+ ${has?`<textarea id="mpTxt" readonly rows="${mpOut.text.split("\n").length+4}" style="width:100%;box-sizing:border-box;background:transparent;color:inherit;border:1px solid var(--bd);border-radius:10px;padding:10px;font:13px/1.6 system-ui,sans-serif">${esc(mpOut.text)}</textarea>`:""}</div>`;
+}
+$("#view").addEventListener("click",async e=>{
+ if(e.target.closest("#mpGen")){const M=mpCalc();if(!M)return;mpOut={key:mpKey(M),text:mpForecast(M)};render();return}
+ if(!e.target.closest("#mpCp")||!mpOut)return;
+ let ok=false;
+ try{await navigator.clipboard.writeText(mpOut.text);ok=true}catch(err){const a=$("#mpTxt");if(a){a.focus();a.select();try{ok=document.execCommand("copy")}catch(x){}}}
+ const m=$("#mpMsg");if(m)m.textContent=ok?"✓ Pronóstico copiado. Ya puedes pegarlo.":"No se pudo copiar solo: mantén presionado el texto y elige Copiar.";
+});
 function infView(){
- const head=nxHead("inf","Informe TXT","Resumen corto: números, decenas y terminales que coinciden en todas las estadísticas, según el sorteo elegido");
+ const head=nxHead("inf","Informe TXT","Análisis en todos los períodos, pronóstico para copiar e informe TXT, según el sorteo elegido");
  const f=$("#fDraw").value,fl=f==="A"?"Midday + Evening":f==="M"?"Midday":"Evening",t=infBuild();
- if(!t)return head+`<div class="card">Se necesitan al menos 20 sorteos en este rango para generar el informe.</div>`;
- return head+infCard()+infCal()+`<div class="card"><h2>Informe de ${fl}</h2><p class="note">Se genera con el sorteo y el rango elegidos arriba. Para el informe de solo Midday o solo Evening, cambia “Sorteo” y se actualiza al instante.</p><div class="row"><button class="p" id="infDl" type="button">⬇ Descargar TXT</button><button id="infCp" type="button">Copiar texto</button></div><p class="note" id="infMsg" role="status"></p></div>
+ if(!t)return head+mpCard()+`<div class="card">Se necesitan al menos 20 sorteos en este rango para generar el informe.</div>`;
+ return head+mpCard()+infCard()+infCal()+`<div class="card"><h2>Informe de ${fl}</h2><p class="note">Se genera con el sorteo y el rango elegidos arriba. Para el informe de solo Midday o solo Evening, cambia “Sorteo” y se actualiza al instante.</p><div class="row"><button class="p" id="infDl" type="button">⬇ Descargar TXT</button><button id="infCp" type="button">Copiar texto</button></div><p class="note" id="infMsg" role="status"></p></div>
  <div class="card"><h2>Vista previa</h2><pre style="white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;margin:0;overflow-x:auto">${esc(t)}</pre></div>`;
 }
 $("#view").addEventListener("click",async e=>{
@@ -2967,6 +3066,8 @@ function punView(){
 $("#view").addEventListener("click",e=>{const b=e.target.closest("[data-pun],[data-punsort]");if(!b)return;if(b.dataset.pun!==undefined)punSel=+b.dataset.pun;if(b.dataset.punsort!==undefined)punSort=b.dataset.punsort;render()});
 $("#accBar").addEventListener("click",()=>{tab="res";render();window.scrollTo({top:0,behavior:"smooth"})});
 $("#view").addEventListener("click",e=>{const b=e.target.closest("[data-seqx],[data-seqlag]");if(!b)return;if(b.dataset.seqx!==undefined)seqX=+b.dataset.seqx;if(b.dataset.seqlag!==undefined)seqLag=+b.dataset.seqlag;render()});
+$("#view").addEventListener("click",e=>{if(e.target.closest("[data-vipopen]"))showMenuModal("vip")});
+window.addEventListener("sc-premium",()=>{try{render()}catch(e){}});
 $("#catGrid").addEventListener("click",e=>{const b=e.target.closest(".catTile");if(!b)return;tab=b.dataset.tab;render()});
 // El botón superior debe funcionar desde cualquier pestaña (no solo desde Datos).
 $("#syncTop").addEventListener("click",updateResults);
@@ -3204,6 +3305,19 @@ const ensureAdminClaim = httpsCallable(functions, "ensureAdminClaim");
 const adminPublishDraws = httpsCallable(functions, "adminPublishDraws");
 const sendCommunityMessage = httpsCallable(functions, "sendCommunityMessage");
 const ADMIN_EMAIL = "sofistcorax@gmail.com";
+/* Acceso a las categorías exclusivas (Informe, Hydrock, Tesla, Tesla Calendar, ParPar).
+   Solo si el correo está verificado en Firebase Y (es el del administrador O tiene el custom claim vip=true).
+   El claim "vip" lo asigna el administrador con el Admin SDK / Cloud Function; opcional: "vipUntil" (ms epoch). */
+function setPremiumAccess(user, token) {
+  let ok = false;
+  if (user && user.emailVerified) {
+    const claims = (token && token.claims) || {};
+    const isAdminMail = (user.email || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const vipOk = claims.vip === true && (claims.vipUntil === undefined || Number(claims.vipUntil) > Date.now());
+    ok = isAdminMail || vipOk;
+  }
+  if (window.__scPremium !== ok) { window.__scPremium = ok; window.dispatchEvent(new Event("sc-premium")); }
+}
 
 function rowsFromSnapshot(snapshot) {
  const rows=[];
@@ -3383,6 +3497,7 @@ async function saveUserProfile(user, role) {
 async function establishVerifiedSession(user) {
  try { await reload(user); } catch (error) { console.warn("No se pudo recargar el usuario; se usa el estado guardado:", error); }
  if (!user.emailVerified) {
+  setPremiumAccess(null, null);
   $id("scGateAuth").hidden = true;
   $id("scGateVerify").hidden = false;
   try{localStorage.removeItem("sc-ok")}catch(e){}
@@ -3404,6 +3519,7 @@ async function establishVerifiedSession(user) {
   }
  }
  currentRole = token.claims.admin === true ? "admin" : "user";
+ setPremiumAccess(user, token);
  try { await saveUserProfile(user, currentRole); } catch (error) { console.warn("No se pudo guardar el perfil (no bloquea el acceso):", error); }
  currentUser = user;
  syncLegacyAccount();
@@ -3425,6 +3541,7 @@ onAuthStateChanged(auth, async user => {
  syncLegacyAccount();
  if (!user) {
   currentRole = "user";
+  setPremiumAccess(null, null);
   syncUserBar();
   $id("scGateAuth").hidden = false;
   $id("scGateVerify").hidden = true;
@@ -3442,6 +3559,7 @@ onAuthStateChanged(auth, async user => {
  } catch (error) {
   console.error("Error preparando perfil:", error);
   currentRole = "user";
+  setPremiumAccess(user, null);
   if (user.emailVerified) {
    // Sesión válida: se deja entrar aunque falle una comprobación secundaria.
    currentUser = user;
