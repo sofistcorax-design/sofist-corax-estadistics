@@ -912,6 +912,7 @@ let ROWS=[],tab="res",seqX=null,seqLag=1;
 const ICONS={
  hyd:'<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/>',
  tci:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M13 12l-3 4h4l-3 4"/>',
+ pp:'<rect x="3" y="6" width="8" height="12" rx="2"/><rect x="13" y="6" width="8" height="12" rx="2"/><path d="M6 12h2M16 12h2"/>',
  tes:'<circle cx="12" cy="12" r="9"/><path d="M12 3L19.79 16.5H4.21Z"/><circle cx="12" cy="3" r="1.3"/><circle cx="19.79" cy="16.5" r="1.3"/><circle cx="4.21" cy="16.5" r="1.3"/><path d="M12 8.2v4.6M8.7 14.1l3.3-1.3 3.3 1.3" opacity=".55"/>',
  res:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  par:'<rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/>',
@@ -935,13 +936,14 @@ const ICONS={
  cal:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
  des:'<path d="M4 6h10M4 12h10M4 18h10"/><circle cx="18" cy="12" r="3.5"/><path d="M15.6 14.4l4.8-4.8"/>',
  que:'<path d="M4 6h6M4 12h6M4 18h6"/><path d="M13.5 12.5l3 3 5-6"/>',
+ inf:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
  rng:'<path d="M3 12h18M3 7v10M9 8v8M15 8v8M21 7v10"/>',
  pk4:'<circle cx="5" cy="12" r="2.5"/><path d="M8 12h9M14 8l4 4-4 4"/><path d="M20 8v8" opacity=".6"/>',
  pun:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
  roj:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
  tbl:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'
 };
-const TABS=[["res","Resumen"],["par","00–99"],["dig","Decena/Terminal"],["seq","Secuencias"],["dia","Días"],["gra","Gráfica"],["pro","Pronóstico"],["sum","Patrones"],["atr","Atrasados"],["evi","Descartar"],["roj","Números rojos"],["sem","Semáforo"],["rac","Rachas"],["ind","Independencia"],["int","Intervalos"],["des","Lista de descartes"],["que","Los que quedan"],["rng","Intervalos A–D"],["tbl","10 Tablas"],["pun","Puntuación"],["hyd","Hydrock Protocol"],["tes","Tesla Secuence"],["tci","Tesla Calendar"],["pk4","Pick 4 → Pick 3"],["mc","Monte Carlo"],["est","Estabilidad"],["pal","Palomitas"],["cal","Calidad"],["imp","Datos"],["p4","Pick 4"]];
+const TABS=[["res","Resumen"],["par","00–99"],["dig","Decena/Terminal"],["seq","Secuencias"],["dia","Días"],["gra","Gráfica"],["pro","Pronóstico"],["sum","Patrones"],["atr","Atrasados"],["evi","Descartar"],["roj","Números rojos"],["sem","Semáforo"],["rac","Rachas"],["ind","Independencia"],["int","Intervalos"],["des","Lista de descartes"],["que","Los que quedan"],["rng","Intervalos A–D"],["tbl","10 Tablas"],["pun","Puntuación"],["hyd","Hydrock Protocol"],["tes","Tesla Secuence"],["pp","ParPar"],["tci","Tesla Calendar"],["pk4","Pick 4 → Pick 3"],["mc","Monte Carlo"],["est","Estabilidad"],["pal","Palomitas"],["cal","Calidad"],["imp","Datos"],["inf","Informe"],["p4","Pick 4"]];
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
 /* ===== Números rojos + categorías en verde ===== */
@@ -951,6 +953,7 @@ const ACC_MAP=[[/último intervalo|^Intervalo/,"rng"],[/última tabla|^Tabla/,"t
 function accTabsNow(){const s=new Set();
  if(TESD.includes(+todayStr().slice(8,10))){s.add("tes");s.add("tci")}
  try{const r=rojAcc();if(r&&r.ok)s.add("roj")}catch(e){}
+ try{const a=infAcc();if(a&&a.ok)s.add("inf")}catch(e){}
  const R=filtered();if(R.length<8)return s;
  p3Top(R).top.forEach(x=>{if(!x.ok)return;const m=ACC_MAP.find(a=>a[0].test(x.name));if(m)s.add(m[1])});
  return s}
@@ -1919,7 +1922,7 @@ load4();
 
 /* =================== ANÁLISIS ESTADÍSTICO · 8 secciones nuevas =================== */
 const NX={dsD:1,dsT:1,indS:"n",estD:0,estP:"d",estW:30,palN:100,mcS:5000};
-const NTABS=["hyd","tes","tci","rng","tbl","pun","pk4","sem","rac","ind","int","des","que","mc","est","pal","cal"];
+const NTABS=["pp","inf","hyd","tes","tci","rng","tbl","pun","pk4","sem","rac","ind","int","des","que","mc","est","pal","cal"];
 const CACHE={};let mcCache=null,mcRun=null;
 /* ---- matemáticas básicas (sin librerías) ---- */
 function lgam(x){
@@ -1966,9 +1969,9 @@ const lvl=(p,bonf)=>p<bonf?"rd":p<0.05?"am":"ok";
 const scope=(n)=>`Analizando <b>${n}</b> sorteos según los filtros de arriba (sorteo y rango). Con más historial las pruebas tienen más potencia: prueba "Todo el historial".`;
 function nxView(t){
  try{
-  if(t==="hyd")return hydView();if(t==="tes")return tesView();if(t==="tci")return tciView();if(t==="rng")return rngView();if(t==="tbl")return tblView();if(t==="pun")return punView();if(t==="pk4")return p43View();if(t==="sem")return semView();if(t==="rac")return racView();if(t==="ind")return indView();
+  if(t==="hyd")return hydView();if(t==="tes")return tesView();if(t==="pp")return ppView();if(t==="tci")return tciView();if(t==="rng")return rngView();if(t==="tbl")return tblView();if(t==="pun")return punView();if(t==="pk4")return p43View();if(t==="sem")return semView();if(t==="rac")return racView();if(t==="ind")return indView();
   if(t==="int")return intView();if(t==="des")return desView();if(t==="que")return queView();if(t==="mc")return mcView();if(t==="est")return estView();
-  if(t==="pal")return palView();if(t==="cal")return calView();
+  if(t==="inf")return infView();if(t==="pal")return palView();if(t==="cal")return calView();
  }catch(e){console.error(e);return `<div class="card warn">No se pudo calcular esta sección: ${esc(e.message||e)}. Revisa la pestaña <b>Calidad</b>: puede haber registros mal cargados.</div>`}
  return"";
 }
@@ -2466,6 +2469,112 @@ $("#view").addEventListener("click",e=>{
  if(s){const [dg,ps]=s.dataset.est.split(":");NX.estD=+dg;NX.estP=ps;render();return}
  if(e.target.closest("#mcgo")){mcCache=null;mcRun=null;render();return}
 });
+
+/* ======================= INFORME TXT ======================= */
+function infBuild(){
+ const f=$("#fDraw").value,fl=f==="A"?"Midday + Evening":f==="M"?"Midday":"Evening",rg=+$("#fRange").value;
+ const R=F3(),n=R.length,all=allDraw(),N=all.length;
+ if(n<20)return null;
+ const last=R[n-1],lp=pn(last),nd=(f==="A"&&last.t==="M")?last.d:nextDate(R),ndw=DN[dowOf(nd)],nw=wom(nd),R30=R.slice(-30);
+ const rank=(a,k)=>[...Array(a.length).keys()].sort((x,y)=>a[y]-a[x]||x-y).slice(0,k),sum=a=>a.reduce((s,v)=>s+v,0);
+ const dig=(list,fn)=>{const a=Array(10).fill(0);list.forEach(v=>a[fn(v)]++);return a};
+ const dF=v=>Math.floor(v/10),tF=v=>v%10;
+ /* ---- estadísticas a nivel de número (top 20 cada una) ---- */
+ const c=cnt(R),c30=cnt(R30),cdw=cnt(R.filter(x=>dowOf(x.d)===dowOf(nd))),cwk=cnt(R.filter(x=>wom(x.d)===nw));
+ const top=(a,k)=>rank(a,k).filter(i=>a[i]>0),sets={};
+ sets["Todo el rango"]=top(c,20);sets["Últimos 30"]=top(c30,20);
+ if(sum(cdw)>0)sets["Día "+ndw]=top(cdw,20);
+ if(sum(cwk)>0)sets["Semana "+nw]=top(cwk,20);
+ if(n>=30)sets["Pronóstico"]=top20(scores(R,nd).s);
+ const succ=Array(100).fill(0);for(let i=0;i<n-1;i++)if(pn(R[i])===lp)succ[pn(R[i+1])]++;
+ if(sum(succ)>0)sets["Tras el "+pad(lp)]=top(succ,20);
+ const D=N>=20?descData():null;let quedan=[];
+ if(D){const cdn=Array(10).fill(0),ctn=Array(10).fill(0),cy=[0,0,0,0];R.forEach(x=>{cdn[dd(x)]++;ctn[tt(x)]++;cy[typOf(pn(x))]++});
+  const dOut=D.dD.map(a=>a[0]),tOut=D.dT.map(a=>a[0]),rkF=(a,out)=>a.map((v,i)=>[i,v]).filter(z=>!out.includes(z[0])).sort((x,y)=>y[1]-x[1]||x[0]-y[0]);
+  const tD=rkF(cdn,dOut).slice(0,3).map(z=>z[0]),tT=rkF(ctn,tOut).slice(0,3).map(z=>z[0]),tY=rank(cy,1)[0];
+  const sc=v=>(tD.includes(dF(v))?1:0)+(tT.includes(tF(v))?1:0)+(typOf(v)===tY?1:0);
+  quedan=D.keep.map(v=>({v,s:sc(v),f:cdn[dF(v)]+ctn[tF(v)]})).sort((a,b)=>b.s-a.s||b.f-a.f||a.v-b.v).map(o=>o.v).slice(0,20);
+  sets["Los que quedan"]=quedan}
+ const K=Object.keys(sets).length,pres=Array(100).fill(0);Object.values(sets).forEach(l=>l.forEach(i=>pres[i]++));
+ const sc2=n>=30?scores(R,nd).s:c;
+ const byP=m=>[...Array(100).keys()].filter(i=>pres[i]===m).sort((a,b)=>sc2[b]-sc2[a]||a-b);
+ let mx=Math.max(...pres);const t1=byP(mx),t2=mx>1?byP(mx-1):[];
+ /* ---- decenas y terminales: top 3 de cada estadística ---- */
+ const mk=fn=>{const o={};
+  o["Todo el rango"]=dig(R.map(pn),fn);o["Últimos 30"]=dig(R30.map(pn),fn);
+  if(sum(cdw)>0)o["Día "+ndw]=dig(R.filter(x=>dowOf(x.d)===dowOf(nd)).map(pn),fn);
+  if(sum(cwk)>0)o["Semana "+nw]=dig(R.filter(x=>wom(x.d)===nw).map(pn),fn);
+  const nx=Array(10).fill(0);for(let i=0;i<n-1;i++)if(fn(pn(R[i]))===fn(lp))nx[fn(pn(R[i+1]))]++;
+  if(sum(nx)>0)o["Tras el "+fn(lp)]=nx;
+  if(sets["Pronóstico"])o["Pronóstico"]=dig(sets["Pronóstico"],fn);
+  if(quedan.length)o["Los que quedan"]=dig(quedan,fn);
+  const p=Array(10).fill(0);Object.values(o).forEach(a=>top(a,3).forEach(i=>p[i]++));
+  const m=Math.max(...p),K2=Object.keys(o).length;
+  return{K:K2,m,l:[...Array(10).keys()].filter(i=>p[i]===m&&m>0).sort((a,b)=>o["Todo el rango"][b]-o["Todo el rango"][a]||a-b)}};
+ const DD=mk(dF),TT=mk(tF);
+ const lab=(m,K)=>m===K?`coinciden en las ${K} estadísticas`:`ninguno coincide en las ${K}; los que más coinciden lo hacen en ${m} de ${K}`;
+ const L=l=>l.length?l.map(pad).join("  "):"—",E=[];
+ E.push("SOFIST CORAX · INFORME RESUMIDO PICK 3 FLORIDA",
+  `Sorteo: ${fl} · ${rg?"últimos "+rg:"todo el historial"} (${n} sorteos, hasta ${last.d})`,
+  `Último resultado: ${pad(lp)} · Próximo: ${ndw} ${nd}`,
+  `Estadísticas cruzadas (${K}): ${Object.keys(sets).join(", ")}`,"",
+  "NUMEROS QUE COINCIDEN",`  ${lab(mx,K)}:`,`  ${L(t1.slice(0,20))}${t1.length>20?`  (+${t1.length-20} más)`:""}`);
+ if(t2.length)E.push(`  En ${mx-1} de ${K}: ${L(t2.slice(0,15))}${t2.length>15?`  (+${t2.length-15} más)`:""}`);
+ E.push("","DECENAS QUE COINCIDEN",`  ${lab(DD.m,DD.K)}: ${DD.l.join(" · ")||"—"}`,
+  "","TERMINALES QUE COINCIDEN",`  ${lab(TT.m,TT.K)}: ${TT.l.join(" · ")||"—"}`);
+ const dis=D?new Set(D.disc):new Set(),combos=[];DD.l.forEach(d=>TT.l.forEach(t=>{const v=d*10+t;if(!dis.has(v))combos.push(v)}));
+ E.push("","COMBINACIONES DECENA x TERMINAL (sin descartados)",`  ${combos.length?combos.sort((a,b)=>a-b).map(v=>pad(v)+(t1.includes(v)?"*":"")).join("  "):"ninguna"}`,"  (* = también está entre los números que coinciden)");
+ const c60=cnt(R.slice(-60)),w60=Math.min(60,n);let b0=0,bv=-1;for(let s=0;s<=80;s++){let v=0;for(let j=s;j<s+20;j++)v+=c60[j];if(v>bv){bv=v;b0=s}}
+ E.push("","INTERVALO",`  Bloque de 20 con más salidas (últimos ${w60}): ${pad(b0)}–${pad(b0+19)} (${bv} de ${w60}; esperado ${(w60*.2).toFixed(0)})`);
+ if(N>=120){const g=[],ls=Array(100).fill(-1);all.forEach((x,i)=>{const v=pn(x);if(ls[v]>=0)g.push(i-ls[v]);ls[v]=i});g.sort((a,b)=>a-b);const q=p=>g[Math.floor((g.length-1)*p)];
+  E.push(`  Un número suele tardar entre ${q(.25)} y ${q(.75)} sorteos en repetirse (mediana ${q(.5)})`)}
+ E.push("","AVISO: describe lo que ya salió; cada sorteo es independiente y ningún número tiene más de 1% de probabilidad real. Juega solo dinero que puedas perder.");
+ INFS={nums:[...new Set([...t1.slice(0,20),...t2.slice(0,15),...combos])],dec:DD.l,ter:TT.l};
+ return E.join("\r\n");
+}
+/* Informe aceptado = el informe armado SIN el último sorteo ya contenía su número, su decena o su terminal */
+let INFS=null;
+function infEval(L){
+ const H=sorted().filter(x=>ok3(x)&&ord(x)<=ord(L));
+ const key="infacc_"+hashRows(H)+"_"+[$("#fDraw").value,$("#fRange").value,NX.dsD,NX.dsT].join("_");
+ if(key in CACHE)return CACHE[key];
+ const keep=ROWS;let S=null;
+ try{ROWS=sorted().filter(x=>ord(x)<ord(L));INFS=null;if(infBuild())S=INFS}finally{ROWS=keep}
+ if(!S)return CACHE[key]=null;
+ const v=pn(L),num=S.nums.includes(v),dec=S.dec.includes(Math.floor(v/10)),ter=S.ter.includes(v%10);
+ /* k = cuántos de los 100 números habrían contado como acierto (referencia de azar) */
+ let k=0;for(let i=0;i<100;i++)if(S.nums.includes(i)||S.dec.includes(Math.floor(i/10))||S.ter.includes(i%10))k++;
+ return CACHE[key]={ok:num||dec||ter,num,dec,ter,v,d:L.d,t:L.t,k,S};
+}
+function infAcc(){const R=F3(),L=R[R.length-1];return L?infEval(L):null}
+/* Frecuencia mensual: solo se calculan los sorteos del mes que se está viendo */
+function infCal(){
+ const all=allDraw();if(!all.length)return"";
+ const l=all[all.length-1].d,st=CALS.inf||(CALS.inf={y:+l.slice(0,4),m:+l.slice(5,7)-1}),ym=st.y+"-"+String(st.m+1).padStart(2,"0");
+ const rows=all.filter(x=>x.d.slice(0,7)===ym).map(infEval).filter(Boolean);
+ /* marcas fuera del mes para que el selector conserve todos los años del historial */
+ const mark=x=>x.d.slice(0,7)===ym?[]:[{d:x.d}];
+ return calCard("inf","Frecuencia de aciertos del informe en el mes",[...mark(all[0]),...rows,...mark(all[all.length-1])],0,"el informe aceptó","el informe no aceptó");
+}
+function infCard(){
+ const a=infAcc();if(!a)return"";
+ const l=(ok,n,x)=>`<br>${ok?"✅":"✖️"} ${n}: <b>${x}</b>`;
+ return `<div class="card" style="border-color:${a.ok?"#22c55e":"var(--bd)"}"><h2>${a.ok?"🟢 El informe funcionó":"⚪ El informe no acertó"}</h2><p class="note">Último resultado: <b>${pad(a.v)}</b> (${a.d}, ${a.t==="M"?"Midday":"Evening"}), comparado con el informe armado antes de ese sorteo.${l(a.num,"Número",pad(a.v))}${l(a.dec,"Decena",Math.floor(a.v/10))}${l(a.ter,"Terminal",a.v%10)}</p><p class="note">Basta un acierto para ponerse en verde, así que parte de las veces ocurrirá solo por azar.</p></div>`;
+}
+function infView(){
+ const head=nxHead("inf","Informe TXT","Resumen corto: números, decenas y terminales que coinciden en todas las estadísticas, según el sorteo elegido");
+ const f=$("#fDraw").value,fl=f==="A"?"Midday + Evening":f==="M"?"Midday":"Evening",t=infBuild();
+ if(!t)return head+`<div class="card">Se necesitan al menos 20 sorteos en este rango para generar el informe.</div>`;
+ return head+infCard()+infCal()+`<div class="card"><h2>Informe de ${fl}</h2><p class="note">Se genera con el sorteo y el rango elegidos arriba. Para el informe de solo Midday o solo Evening, cambia “Sorteo” y se actualiza al instante.</p><div class="row"><button class="p" id="infDl" type="button">⬇ Descargar TXT</button><button id="infCp" type="button">Copiar texto</button></div><p class="note" id="infMsg" role="status"></p></div>
+ <div class="card"><h2>Vista previa</h2><pre style="white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace;margin:0;overflow-x:auto">${esc(t)}</pre></div>`;
+}
+$("#view").addEventListener("click",async e=>{
+ const dl=e.target.closest("#infDl"),cp=e.target.closest("#infCp");if(!dl&&!cp)return;
+ const t=infBuild(),m=$("#infMsg");if(!t)return;
+ const f=$("#fDraw").value,nm=f==="M"?"midday":f==="E"?"evening":"midday-evening";
+ if(dl){downloadFile(`sofist-corax-informe-${nm}-${todayStr()}.txt`,"\uFEFF"+t,"text/plain;charset=utf-8");if(m)m.textContent="✓ Informe descargado.";return}
+ try{await navigator.clipboard.writeText(t);if(m)m.textContent="✓ Texto copiado."}catch(err){if(m)m.textContent="No se pudo copiar; usa Descargar TXT."}
+});
 /* =================== fin ANÁLISIS ESTADÍSTICO =================== */
 /* =================== NUEVAS SECCIONES: Intervalos A–D · Pick 4 → Pick 3 · 10 Tablas · Explicaciones fáciles =================== */
 const IVS=[["A","00–25",0,25],["B","26–50",26,50],["C","51–75",51,75],["D","76–99",76,99]];
@@ -2701,6 +2810,33 @@ function tesView(){
  <p class="note warn">Es un conteo de lo que ya salió: estos 16 números tienen 1% cada uno, igual que el resto.</p>`;
 }
 const punCls=p=>p<30?"r":p<60?"y":"g";
+/* ===== PARPAR · decena y terminal en {2,4,6,8}, sin dobles ===== */
+const PPD=[2,4,6,8],PPN=[];PPD.forEach(d=>PPD.forEach(t=>{if(d!==t)PPN.push(d*10+t)}));
+const ppCal=()=>calCard("pp","Calendario de aciertos · ParPar",allDraw().map(x=>({d:x.d,t:x.t,v:pn(x),ok:PPN.includes(pn(x)),k:12})),.12,"fue ParPar","no fue ParPar");
+function ppView(){
+ const head=nxHead("pp","ParPar","Números con decena y terminal en 2, 4, 6 u 8, sin repetir cifra (12 números)");
+ const R=F3(),n=R.length;
+ if(n<8)return head+`<div class="card">Se necesitan al menos 8 sorteos en este rango (hay ${n}).</div>`;
+ const c=cnt(R),all=allDraw(),N=all.length,lp=Array(100).fill(-1);all.forEach((x,i)=>{lp[pn(x)]=i});
+ const r30=cnt(R.slice(-30)),hit=PPN.reduce((a,v)=>a+c[v],0);
+ const rows=PPN.map(v=>({v,c:c[v],r:r30[v],a:lp[v]<0?null:N-1-lp[v]})).sort((a,b)=>b.c-a.c||a.v-b.v);
+ const mx=Math.max(1,rows[0].c),S=p3Score(R),lv=pn(R[n-1]);
+ const days=[1,2,3,4,5,6,0].map(w=>{const D=R.filter(x=>dowOf(x.d)===w),cd=cnt(D);return{w,n:D.length,cd,k:PPN.reduce((a,v)=>a+cd[v],0)}});
+ const wk=`<div class="sc"><table><tr><th>Día</th><th>ParPar</th><th>Sorteos</th><th>Frecuencia</th></tr>${days.map(o=>`<tr><th>${DN[o.w]}</th><td>${o.k}</td><td>${o.n}</td><td>${pcT(o.k,o.n)}</td></tr>`).join("")}</table></div>`;
+ const wn=`<div class="sc"><table style="text-align:center;font-size:12px"><tr><th>Núm</th>${days.map(o=>`<th>${DN[o.w].slice(0,3)}</th>`).join("")}</tr>${PPN.map(v=>`<tr><th>${pad(v)}</th>${days.map(o=>`<td style="background:rgba(30,123,255,${Math.min(.65,o.cd[v]*.13).toFixed(2)})">${o.cd[v]}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ const hm=`<tr><th></th>${PPD.map(t=>`<th>${t}</th>`).join("")}</tr>`+PPD.map(d=>`<tr><th>${d}</th>${PPD.map(t=>{const v=d*10+t;return d===t?`<td class="note">—</td>`:`<td style="background:rgba(30,123,255,${(c[v]/mx*.65).toFixed(2)})"><b>${pad(v)}</b><br><span class="note">${c[v]}</span></td>`}).join("")}</tr>`).join("");
+ const cell=v=>{const p=S.sc[v].pct;return `<div class="punCell ${punCls(p)}"><b>${pad(v)}</b><small>${Math.round(p)}%</small></div>`};
+ return head+`<div class="card"><h2>Resumen</h2><div class="kpi"><div><b>${hit}</b>salidas ParPar</div><div><b>${pcs(hit,n)}</b>de los ${n} sorteos</div><div><b>${pad(rows[0].v)}</b>el que más sale (${rows[0].c})</div></div>
+ <p class="note">Por azar se esperan ≈ ${(n*.12).toFixed(1)} sorteos (12%). El último resultado, ${pad(lv)}, ${PPN.includes(lv)?"sí":"no"} fue ParPar.</p></div>
+ <div class="card"><h2>Frecuencia por día de la semana</h2>${wk}<p class="note">Por azar, cada día rondaría el 12%. Con pocos sorteos las diferencias entre días son normales.</p></div>
+ <div class="card"><h2>Cada número por día de la semana</h2><p class="note">Veces que salió cada número. Más oscuro = más veces.</p>${wn}</div>
+ <div class="card"><h2>Los 12 números ParPar</h2><p class="note">Fila = decena, columna = terminal.</p><div class="sc"><table style="text-align:center">${hm}</table></div></div>
+ <div class="card"><h2>Los que más salen</h2>${bars(rows.map(o=>o.c),rows.map(o=>pad(o.v)),v=>`${v} (${pcs(v,n)})`)}<p class="note">Esperado por azar: ${(n/100).toFixed(1)} veces cada uno.</p></div>
+ <div class="card"><h2>Detalle</h2><div class="sc"><table><tr><th>Núm</th><th>Salió</th><th>Últ. 30</th><th>Atraso</th></tr>${rows.map(o=>`<tr><th>${pad(o.v)}</th><td>${o.c}</td><td>${o.r}</td><td>${o.a===null?"nunca":o.a}</td></tr>`).join("")}</table></div></div>
+ ${S.crit.length?`<div class="card"><h2>Puntuación de los 12 números</h2><div class="punLeg"><span class="punDot r"></span>Rojo menos de 30% <span class="punDot y"></span>Amarillo 30–59% <span class="punDot g"></span>Verde 60% o más</div><div class="tesGrid">${PPN.map(cell).join("")}</div><p class="note">Misma puntuación de la categoría Puntuación.</p></div>`:""}
+ ${ppCal()}
+ <p class="note warn">Es un conteo de lo que ya salió: estos 12 números tienen 1% cada uno, igual que el resto.</p>`;
+}
 /* ===== TESLA CALENDAR INTELLIGENCE · solo lectura sobre ROWS (mismos datos de Firestore); no escribe nada en la nube ===== */
 const TCI={sub:"cal",sort:"n",per:0,y:0,m:0,sel:"",day:0},LF=[0],TCI_SUB=[["cal","Calendario"],["rk","Ranking"],["rep","Repeticiones"],["per","Períodos"]];
 const tciRows=f=>sorted().filter(x=>ok3(x)&&(f==="A"||x.t===f)),isTes=x=>TESN.includes(pn(x));
