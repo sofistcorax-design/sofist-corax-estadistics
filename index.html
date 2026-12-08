@@ -374,7 +374,7 @@ body.gold .menuModal{background:linear-gradient(145deg,#1d1608,#0a0907);border-c
 body.gold .menuHead small,body.gold .menuItem small{color:#b9ad8f}
 body.sc-boot>header,body.sc-boot>main,body.sc-boot>aside{visibility:hidden}
 
-#scAuthGate{display:none!important}
+body.sc-locked>header,body.sc-locked>main,body.sc-locked>aside{visibility:hidden}
 .catTile.hydok.hydok.hydok{border-color:#22c55e!important;box-shadow:0 0 16px rgba(34,197,94,.55)!important}
 .catTile.hydok.hydok.hydok svg{stroke:#4ade80!important}
 .catTile.hydok.hydok.hydok.on{background:linear-gradient(135deg,#052e16,#166534)!important;color:#fff!important}
@@ -3450,7 +3450,7 @@ function setGateMode(mode) {
 }
 function showGate(show) {
  if (!gate) return;
- gate.hidden = true; show = false;
+ gate.hidden = !show;
  document.body.classList.remove("sc-boot");
  document.body.classList.toggle("sc-locked", show);
 }
