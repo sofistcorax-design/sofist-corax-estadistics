@@ -467,6 +467,17 @@ td small{display:block;font-size:10px;color:var(--mu)}
 .bkChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.bkChip{min-width:42px;padding:6px 8px;border-radius:9px;font-weight:700;font-size:13px}.bkChip.on{background:var(--ac2);color:#15110a;border-color:var(--ac2)}
 .bkAct{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.bkAct button{padding:6px 10px;font-size:13px}.bkRowH label.bkPkL{display:inline-flex;align-items:center;gap:4px}.bkRowH input[type=checkbox]{width:auto}
 .bkH{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--bd);font-size:13px}
+
+/* Categorías en ventana propia */
+#viewWrap{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -10%,#0b2a6b 0%,#070d1d 38%,#05070d 70%) #05070d;color:var(--tx)}
+#viewWrap[hidden]{display:none}
+.vwBar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:rgba(5,9,20,.92);border-bottom:1px solid #1c3366;backdrop-filter:blur(6px)}
+.vwBar #vwClose{flex:none;width:40px;height:40px;padding:0;font-size:22px;line-height:1;border-radius:10px}
+.vwBar #vwTitle{flex:1;min-width:0;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vwBar select{flex:none;max-width:34%;padding:7px 6px;font-size:12px}
+.vwBody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(28px + env(safe-area-inset-bottom,0px))}
+.vwBody #view{max-width:1000px;margin:0 auto}
+@media(max-width:520px){.vwBar select{max-width:30%;font-size:11px}}
 </style></head><body>
 <canvas id="coraxAmbient" aria-hidden="true"></canvas>
 <div id="coraxIntro" role="status" aria-label="Iniciando Sofist Corax">
@@ -550,7 +561,7 @@ setTimeout(function(){var b=document.body;if(b.classList.contains("sc-boot")){b.
 <div class="card accBar" id="accBar" role="button" tabindex="0" title="Toca para ver el detalle en Resumen"></div>
 <div class="card toolbar"><label><span>Sorteo</span><select id="fDraw"><option value="A">Midday + Evening</option><option value="M">Solo Midday</option><option value="E">Solo Evening</option></select></label><label><span>Rango</span><select id="fRange"><option value="0">Todo el historial</option><option value="730">Últimos 2 años</option><option value="365">Últimos 365 días</option><option value="180">Últimos 180</option><option value="100" selected>Últimos 100</option><option value="30">Últimos 30</option><option value="15">Últimos 15</option><option value="7">Últimos 7 días</option></select></label></div>
 <div class="card"><div class="secLabel">Categorías de análisis</div><div class="catGrid" id="catGrid" role="tablist" aria-label="Categorías"></div></div>
-<div id="view"></div>
+<div id="viewWrap" hidden role="dialog" aria-modal="true" aria-labelledby="vwTitle"><div class="vwBar"><button type="button" id="vwClose" aria-label="Volver a las categorías">←</button><b id="vwTitle"></b><select id="vwDraw" aria-label="Sorteo"></select><select id="vwRange" aria-label="Rango"></select></div><div class="vwBody"><div id="view"></div></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const SEED=`2025-11-18 E 2 6 8
@@ -2616,8 +2627,8 @@ const mpEmo=v=>[...pad(v)].map(c=>c+"️⃣").join("");
 function mpForecast(M){
  const nx=mpNext(M.last),now=new Date(),hm=now.toLocaleTimeString("es",{hour:"numeric",minute:"2-digit",hour12:true});
  const top=M.nums.slice(0,5),watch=M.nums.slice(5,11),medal=["🏆🔥","🥇🔥","🥈🔥","🥉","⭐"];
- const dg=(l,n)=>l.slice(0,n).map(o=>`${o.v}️⃣ (${o.m}/${M.K})`).join("   ");
- const line=(o,ic)=>`${ic} ${mpEmo(o.v)}  →  ${mpTags(o.v).join(" · ")}  (${o.m}/${M.K} períodos)`;
+ const dg=(l,n)=>l.slice(0,n).map(o=>`${o.v}️⃣`).join("   ");
+ const line=(o,ic)=>`${ic} ${mpEmo(o.v)}`;
  const E=["🔮 SOFIST CORAX ESTADISTICS 🔮","🎰 Lotería de Florida · Pick 3 (últimas 2 cifras)",
   `📅 Fecha del sorteo: ${DN[dowOf(nx.d)]} ${mpDate(nx.d)}`,
   `🕐 Hora: ${nx.t==="M"?"1:30 PM · Midday":"9:45 PM · Evening"}`,
@@ -3064,11 +3075,26 @@ function punView(){
  <p class="note warn">Es un conteo de lo que ya salió. Un número con más puntos no tiene más probabilidad: cada uno sigue teniendo 1% en el próximo sorteo.</p>`;
 }
 $("#view").addEventListener("click",e=>{const b=e.target.closest("[data-pun],[data-punsort]");if(!b)return;if(b.dataset.pun!==undefined)punSel=+b.dataset.pun;if(b.dataset.punsort!==undefined)punSort=b.dataset.punsort;render()});
-$("#accBar").addEventListener("click",()=>{tab="res";render();window.scrollTo({top:0,behavior:"smooth"})});
+$("#accBar").addEventListener("click",()=>{tab="res";render();openView()});
 $("#view").addEventListener("click",e=>{const b=e.target.closest("[data-seqx],[data-seqlag]");if(!b)return;if(b.dataset.seqx!==undefined)seqX=+b.dataset.seqx;if(b.dataset.seqlag!==undefined)seqLag=+b.dataset.seqlag;render()});
 $("#view").addEventListener("click",e=>{if(e.target.closest("[data-vipopen]"))showMenuModal("vip")});
 window.addEventListener("sc-premium",()=>{try{render()}catch(e){}});
-$("#catGrid").addEventListener("click",e=>{const b=e.target.closest(".catTile");if(!b)return;tab=b.dataset.tab;render()});
+const vw=$("#viewWrap");
+function openView(){
+ const nm=(TABS.find(t=>t[0]===tab)||[0,""])[1];$("#vwTitle").textContent=nm;
+ [["#vwDraw","#fDraw"],["#vwRange","#fRange"]].forEach(([a,b])=>{$(a).innerHTML=$(b).innerHTML;$(a).value=$(b).value});
+ if(vw.hidden){vw.hidden=false;document.body.classList.add("sc-locked");try{history.pushState({vw:1},"")}catch(e){}}
+ $(".vwBody").scrollTop=0;
+}
+function closeView(fromPop){
+ if(vw.hidden)return;vw.hidden=true;document.body.classList.remove("sc-locked");
+ if(!fromPop){try{if(history.state&&history.state.vw)history.back()}catch(e){}}
+}
+$("#vwClose").addEventListener("click",()=>closeView());
+window.addEventListener("popstate",()=>closeView(true));
+[["#vwDraw","#fDraw"],["#vwRange","#fRange"]].forEach(([a,b])=>$(a).addEventListener("change",()=>{$(b).value=$(a).value;$(b).dispatchEvent(new Event("change"))}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menuModal.hidden)closeView()});
+$("#catGrid").addEventListener("click",e=>{const b=e.target.closest(".catTile");if(!b)return;tab=b.dataset.tab;render();openView()});
 // El botón superior debe funcionar desde cualquier pestaña (no solo desde Datos).
 $("#syncTop").addEventListener("click",updateResults);
 // Al recargar (con sesión ya validada) se ejecuta solo ↻ ACTUALIZAR RESULTADOS, una vez por carga.
@@ -3868,8 +3894,9 @@ function startVip() {
   const msg = mk("div", "note"); msg.setAttribute("role", "status");
   const open = mk("button", "", "Abrir Transfermóvil"); open.type = "button"; open.style.marginBottom = "8px";
   open.onclick = () => {
-   msg.textContent = "Si Transfermóvil no se abre solo, ábrelo manualmente y usa los datos de arriba.";
-   const a = document.createElement("a"); a.href = "intent://#Intent;package=cu.etecsa.cubacel.tr.tm;end"; document.body.append(a); a.click(); a.remove();
+   msg.textContent = "Abriendo Transfermóvil… Si no se abre, comprueba que esté instalado y vuelve a intentarlo.";
+   const intentUrl = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=cu.etecsa.cubacel.tr.tm;S.browser_fallback_url=https%3A%2F%2Fwww.etecsa.cu%2Fes%2Faplicaciones%2Ftransfermovil;end";
+   window.location.href = intentUrl;
   };
   const tx = document.createElement("input"); tx.placeholder = "Número de transacción de Transfermóvil"; tx.maxLength = 40; tx.autocomplete = "off";
   const send = mk("button", "p", "Ya pagué · Enviar solicitud"); send.type = "button";
