@@ -416,17 +416,23 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #coraxIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 #coraxIntro::before,#coraxIntro::after{content:"";position:absolute;width:min(78vw,520px);aspect-ratio:1;border:1px solid rgba(83,167,255,.18);border-radius:50%;box-shadow:0 0 55px rgba(47,141,255,.12),inset 0 0 55px rgba(47,141,255,.08);animation:coraxOrbit 9s linear infinite}
 #coraxIntro::after{width:min(58vw,390px);border-color:rgba(105,200,255,.24);animation-duration:13s;animation-direction:reverse}
-.coraxIntroCore{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px;animation:coraxRise 1s cubic-bezier(.2,.8,.2,1) both}
-.coraxIntroLogo{width:clamp(88px,22vw,132px);height:clamp(88px,22vw,132px);object-fit:contain;border-radius:24px;filter:drop-shadow(0 0 18px rgba(47,141,255,.72)) drop-shadow(0 0 48px rgba(47,141,255,.38));animation:coraxPulse 2.8s ease-in-out infinite}
+.coraxIntroCore{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px;width:min(92vw,430px);animation:coraxRise 1s cubic-bezier(.2,.8,.2,1) both}
+.coraxIntroLogo{width:clamp(104px,25vw,148px);height:clamp(104px,25vw,148px);object-fit:contain;border-radius:26px;filter:drop-shadow(0 0 18px rgba(47,141,255,.72)) drop-shadow(0 0 48px rgba(47,141,255,.38));animation:coraxPulse 2.8s ease-in-out infinite}
 .coraxIntroName{margin:22px 0 5px;color:#f4f8ff;font:800 clamp(23px,5vw,34px)/1.15 "Segoe UI",system-ui,sans-serif;letter-spacing:.16em;text-shadow:0 0 24px rgba(74,157,255,.6)}
 .coraxIntroTag{margin:0;color:#8ebeff;font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase}
-.coraxIntroLine{width:148px;height:2px;margin-top:27px;overflow:hidden;border-radius:9px;background:rgba(94,164,255,.18)}
-.coraxIntroLine::after{content:"";display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,transparent,#65c4ff,#fff,transparent);animation:coraxLoad 2.2s ease-in-out infinite}
+.coraxLoading{width:min(76vw,300px);margin-top:34px;text-align:left}
+.coraxLoadingHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px;color:#a9c8ff;font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.16em}
+#coraxPercent{color:#fff;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.coraxProgressTrack{height:8px;overflow:hidden;border:1px solid rgba(105,200,255,.28);border-radius:99px;background:rgba(94,164,255,.13);box-shadow:0 0 18px rgba(47,141,255,.12)}
+#coraxProgressFill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#1768df,#65c4ff,#fff);box-shadow:0 0 16px rgba(101,196,255,.8);transition:width .22s ease}
+.coraxLoadingFoot{margin:9px 0 0;color:#7899ca;font:11px/1.5 system-ui,sans-serif;text-align:center}
+#coraxSoundHint{margin-top:15px;padding:7px 12px;border:1px solid rgba(105,200,255,.24);border-radius:99px;background:rgba(5,18,43,.65);color:#9fcaff;font:11px system-ui,sans-serif}
+@keyframes coraxOrbit{to{transform:rotate(360deg)}}
 @keyframes coraxOrbit{to{transform:rotate(360deg)}}
 @keyframes coraxPulse{0%,100%{transform:scale(.97);filter:drop-shadow(0 0 14px rgba(47,141,255,.58))}50%{transform:scale(1.04);filter:drop-shadow(0 0 28px rgba(47,141,255,.9))}}
 @keyframes coraxRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes coraxLoad{0%{transform:translateX(-120%)}100%{transform:translateX(250%)}}
-@media(prefers-reduced-motion:reduce){body::after,#coraxIntro::before,#coraxIntro::after,.coraxIntroLogo,.coraxIntroCore,.coraxIntroLine::after{animation:none!important}#coraxIntro{transition:none}}
+@media(prefers-reduced-motion:reduce){body::after,#coraxIntro::before,#coraxIntro::after,.coraxIntroLogo,.coraxIntroCore,.coraxIntroLine::after{animation:none!important}#coraxIntro{transition:none}#coraxProgressFill{transition:none}}
 
 /* Tesla Calendar Intelligence */
 .tcG{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.tcG>u,.tcG>i{text-decoration:none;font-style:normal;text-align:center;font-size:11px;font-weight:700;color:var(--mu)}
@@ -483,10 +489,15 @@ body.vw-open{overflow:hidden}
 <canvas id="coraxAmbient" aria-hidden="true"></canvas>
 <div id="coraxIntro" role="status" aria-label="Iniciando Sofist Corax">
  <div class="coraxIntroCore">
-  <img class="coraxIntroLogo" src="icon-192.png" alt="" width="132" height="132">
+  <img class="coraxIntroLogo" src="icon-192.png" alt="Logo de Sofist Corax" width="148" height="148">
   <div class="coraxIntroName">SOFIST CORAX</div>
   <p class="coraxIntroTag">Intelligence · Statistical System</p>
-  <div class="coraxIntroLine" aria-hidden="true"></div>
+  <div class="coraxLoading" aria-live="polite">
+   <div class="coraxLoadingHead"><span>PREPARANDO EL SISTEMA</span><strong id="coraxPercent">0%</strong></div>
+   <div class="coraxProgressTrack" role="progressbar" aria-label="Carga de Sofist Corax" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="coraxProgress"><div id="coraxProgressFill"></div></div>
+   <p class="coraxLoadingFoot" id="coraxLoadingText">Cargando módulos y preparando la aplicación…</p>
+  </div>
+  <div id="coraxSoundHint">♪ Toca una vez para activar el audio</div>
  </div>
 </div>
 <script>try{if(localStorage.getItem("sc-ok")==="1")document.body.classList.remove("sc-boot")}catch(e){}
@@ -550,6 +561,7 @@ setTimeout(function(){var b=document.body;if(b.classList.contains("sc-boot")){b.
  <a class="menuItem" href="mailto:sofistcorax@gmail.com?subject=Contacto%20-%20Sofist%20Corax"><span>✉</span><span><b>Contacto con el programador</b><small>sofistcorax@gmail.com</small></span><i>›</i></a>
  <button class="menuItem" type="button" data-menu="community"><span>💬</span><span><b>Comunidad</b><small>Chatea y debate en línea</small></span><i>›</i></button>
  <button class="menuItem" type="button" data-menu="language"><span>文</span><span><b>Idioma</b><small>Seleccionar idioma</small></span><i>›</i></button>
+ <button class="menuItem" type="button" id="scSoundToggle" aria-pressed="true"><span>♪</span><span><b>Sonidos</b><small id="scSoundState">Efectos activados</small></span><i id="scSoundIcon">●</i></button>
  <button class="menuItem" type="button" data-menu="about"><span>ⓘ</span><span><b>Acerca de la app</b><small>Información de Sofist Corax</small></span><i>›</i></button>
  <button class="menuItem" type="button" data-menu="share"><span>↗</span><span><b>Compartir aplicación</b><small>Enviar enlace de la aplicación</small></span><i>›</i></button>
  <button class="menuItem" type="button" data-menu="bets"><span>🎯</span><span><b>Apuestas</b><small>Jugadas, ranking de bingo y dinero</small></span><i>›</i></button>
@@ -3895,9 +3907,18 @@ function startVip() {
   const msg = mk("div", "note"); msg.setAttribute("role", "status");
   const open = mk("button", "", "Abrir Transfermóvil"); open.type = "button"; open.style.marginBottom = "8px";
   open.onclick = () => {
-   msg.textContent = "Abriendo Transfermóvil… Si no se abre, comprueba que esté instalado y vuelve a intentarlo.";
-   const intentUrl = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=cu.etecsa.cubacel.tr.tm;S.browser_fallback_url=https%3A%2F%2Fwww.etecsa.cu%2Fes%2Faplicaciones%2Ftransfermovil;end";
-   window.location.href = intentUrl;
+   msg.textContent = "Solicitando a Android que abra Transfermóvil… Si no se abre, vuelve a Sofist Corax y abre Transfermóvil desde su icono.";
+   // Enlace Android explícito al paquete oficial de Transfermóvil.
+   // Se elimina browser_fallback_url para evitar que el WebView redirija
+   // automáticamente a la página de ETECSA cuando no resuelve el intent.
+   const intentUrl = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=cu.etecsa.cubacel.tr.tm;end";
+   const launchLink = document.createElement("a");
+   launchLink.href = intentUrl;
+   launchLink.setAttribute("aria-hidden", "true");
+   launchLink.style.display = "none";
+   document.body.appendChild(launchLink);
+   launchLink.click();
+   launchLink.remove();
   };
   const tx = document.createElement("input"); tx.placeholder = "Número de transacción de Transfermóvil"; tx.maxLength = 40; tx.autocomplete = "off";
   const send = mk("button", "p", "Ya pagué · Enviar solicitud"); send.type = "button";
@@ -3926,8 +3947,118 @@ function startVip() {
 (()=>{
  const intro=document.getElementById('coraxIntro');
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const hideIntro=()=>{if(intro){intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),850)}};
- window.setTimeout(hideIntro,reduced?450:3100);
+ const percentEl=document.getElementById('coraxPercent');
+ const fillEl=document.getElementById('coraxProgressFill');
+ const progressEl=document.getElementById('coraxProgress');
+ const loadingText=document.getElementById('coraxLoadingText');
+ const soundToggle=document.getElementById('scSoundToggle');
+ let soundOn=true;
+ try{soundOn=localStorage.getItem('sc-sound')!=='off'}catch(e){}
+ let audioCtx=null, introPlayed=false, soundUnlocked=false;
+ const getAudio=()=>{
+  if(!soundOn)return null;
+  try{
+   const Ctx=window.AudioContext||window.webkitAudioContext;
+   if(!Ctx)return null;
+   if(!audioCtx)audioCtx=new Ctx();
+   if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+   return audioCtx;
+  }catch(e){return null}
+ };
+ const tone=(freq,start,duration,gain=0.045,type='sine',endFreq=null)=>{
+  const ctx=getAudio();if(!ctx)return;
+  try{
+   const osc=ctx.createOscillator(),amp=ctx.createGain(),t=ctx.currentTime+start;
+   osc.type=type;osc.frequency.setValueAtTime(freq,t);
+   if(endFreq)osc.frequency.exponentialRampToValueAtTime(endFreq,t+duration);
+   amp.gain.setValueAtTime(.0001,t);amp.gain.exponentialRampToValueAtTime(gain,t+.018);
+   amp.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   osc.connect(amp);amp.connect(ctx.destination);osc.start(t);osc.stop(t+duration+.025);
+  }catch(e){}
+ };
+ const playIntroSound=()=>{
+  if(!soundOn||introPlayed)return;
+  const ctx=getAudio();if(!ctx)return;
+  if(ctx.state==='suspended')return;
+  introPlayed=true;
+  // Firma sonora original: campana cristalina y acorde ascendente suave.
+  tone(523.25,0,.42,.035,'sine');
+  tone(659.25,.13,.48,.032,'sine');
+  tone(783.99,.28,.72,.038,'sine');
+  tone(1046.5,.56,.82,.018,'triangle');
+ };
+ const playTap=()=>{
+  if(!soundOn)return;
+  const ctx=getAudio();if(!ctx||ctx.state==='suspended')return;
+  tone(1180,0,.045,.025,'sine',820);
+  tone(1760,.012,.028,.009,'sine',1320);
+ };
+ const refreshSoundUi=()=>{
+  if(!soundToggle)return;
+  soundToggle.setAttribute('aria-pressed',String(soundOn));
+  const state=document.getElementById('scSoundState'),icon=document.getElementById('scSoundIcon');
+  if(state)state.textContent=soundOn?'Efectos activados':'Efectos desactivados';
+  if(icon)icon.textContent=soundOn?'●':'○';
+  const hint=document.getElementById('coraxSoundHint');
+  if(hint)hint.textContent=soundOn?'♪ Toca una vez para activar el audio':'Sonido desactivado';
+ };
+ refreshSoundUi();
+ soundToggle?.addEventListener('click',()=>{
+  soundOn=!soundOn;
+  try{localStorage.setItem('sc-sound',soundOn?'on':'off')}catch(e){}
+  refreshSoundUi();
+  if(soundOn){getAudio();playTap()}
+ });
+ const unlockAudio=()=>{
+  if(soundUnlocked)return;
+  soundUnlocked=true;
+  const ctx=getAudio();
+  if(!ctx)return;
+  const afterUnlock=()=>{
+   if(!soundOn)return;
+   if(!introPlayed&&intro&&!intro.classList.contains('is-leaving'))playIntroSound();
+   else playTap();
+  };
+  if(ctx.state==='running')afterUnlock();
+  else if(ctx.resume)ctx.resume().then(afterUnlock).catch(()=>{});
+ };
+ document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('#scSoundToggle'))return;
+  unlockAudio();
+  const target=e.target.closest('button,[role="button"],.punCell,.catTile,.chip,.bkChip,.calC,.tcD,select,input[type="checkbox"],input[type="radio"]');
+  if(target&&!target.disabled&&!target.closest('#coraxIntro'))playTap();
+ },{capture:true,passive:true});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){const target=e.target.closest('button,[role="button"],.punCell,.catTile,.chip');if(target&&!target.disabled)playTap()}
+ },true);
+ // El navegador puede bloquear audio automático. Se intenta al iniciar y se
+ // habilita definitivamente en el primer toque del usuario, como exige Android/WebView.
+ window.addEventListener('load',()=>{const ctx=getAudio();if(ctx&&ctx.state==='running')playIntroSound()},{once:true});
+ let progress=0,loaded=document.readyState==='complete',started=performance.now(),finished=false;
+ const paintProgress=v=>{
+  progress=Math.max(progress,Math.min(100,Math.round(v)));
+  if(percentEl)percentEl.textContent=progress+'%';
+  if(fillEl)fillEl.style.width=progress+'%';
+  if(progressEl)progressEl.setAttribute('aria-valuenow',String(progress));
+ };
+ const completeIntro=()=>{
+  if(finished)return;finished=true;paintProgress(100);
+  if(loadingText)loadingText.textContent='¡Listo! Abriendo Sofist Corax…';
+  window.setTimeout(()=>{if(intro){intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),850)}},420);
+ };
+ window.addEventListener('load',()=>{loaded=true},{once:true});
+ const progressTimer=window.setInterval(()=>{
+  const elapsed=performance.now()-started;
+  if(loaded){
+   const ramp=Math.min(100,92+Math.max(0,(elapsed-900)/8));
+   paintProgress(ramp);
+   if(ramp>=100&&elapsed>=2100){window.clearInterval(progressTimer);completeIntro()}
+  }else{
+   // Progreso honesto: se acerca al 92% y espera a que terminen de cargar los recursos.
+   paintProgress(Math.min(92,8+elapsed/150));
+  }
+ },90);
+ if(document.readyState==='complete')loaded=true;
  const canvas=document.getElementById('coraxAmbient');
  if(!canvas||reduced)return;
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
